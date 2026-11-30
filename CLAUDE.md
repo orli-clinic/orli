@@ -96,7 +96,8 @@ Seven pages, all sharing the same header/footer shell and `styles.css`:
   `noindex`, and kept out of the nav, the footer, `sitemap.xml`, the llms files and any
   JSON-LD. Keep it that way.
   - It shows eighteen slides, one at a time, between a top bar (topics, share, PDF, the
-    accessibility button moved up there) and a bottom bar (big Back and Next, "3 מתוך 18").
+    accessibility button moved up there) and a bottom bar (big Back and Next, and a progress line; the "3 מתוך 18" count
+    is for screen readers only).
     `tour.js` and `tour.css` drive them.
   - The order is Ron's: booking from the site, the calendar, automations, then the rest.
   - It's written for older readers: large type, no slide advances by itself.
@@ -242,7 +243,7 @@ drives `widget.js` through a controller handle):
 - Scripts wrap themselves in an IIFE (`(function () { 'use strict'; ... })()`) rather
   than using ES modules.
 - Every cache-busting query string (`styles.css?v=…`, `script.js?v=…`, the wordmark)
-  carries the **same** token on every page (`?v=20261130o` today). Bump them all
+  carries the **same** token on every page (`?v=20261130q` today). Bump them all
   together with one search-and-replace when any asset changes; a per-file counter
   drifted across pages and left stale copies in caches. The token is load-bearing:
   `_headers` caches every `.css` and `.js` for a year as `immutable`, so a CSS or

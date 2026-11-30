@@ -1,7 +1,7 @@
 /* tour.html: the product tour, one slide on screen at a time.
 
    Written for people who are not at home with technology: big Back and
-   Next buttons, a "3 מתוך 18" counter, no slide that moves on by itself.
+   Next buttons, a progress line (the "3 מתוך 18" count is read aloud, not shown), no slide that moves on by itself.
    The arrow keys and a swipe work too, as extras. The address follows the
    slide (#phone) with replaceState, so a link to one slide can be sent on
    its own and the browser's Back button still leaves the page.
