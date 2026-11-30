@@ -1701,11 +1701,14 @@ main > .testimonial[data-lock-stop] { min-height: 0; max-height: none; justify-c
   font-size: 1.05rem; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
   transition: background-color .3s ease-out, color .3s ease-out, border-color .3s ease-out, box-shadow .3s ease-out;
 }
+/* Dark with white text, like the switch's chosen tab and the nav's button
+   (Ron, 2026-11-30: dark text on bright teal read badly). */
 .pc-btn:hover, .pc-btn:focus-visible {
-  background: var(--teal-bright); color: var(--dark); border-color: var(--teal-bright);
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--teal-bright);
+  background: var(--dark); color: #fff; border-color: var(--dark);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--teal);
 }
-.pc-btn--fill { background: var(--teal-bright); color: var(--dark); border-color: var(--teal-bright); }
+.pc-btn--fill { background: var(--dark); color: #fff; border-color: var(--dark); }
+.pc-btn--fill:hover, .pc-btn--fill:focus-visible { background: var(--teal-deep); border-color: var(--teal-deep); }
 .pc-desc { margin: 18px 0 0; font-size: .82rem; line-height: 1.5; color: var(--ink-soft); }
 @media (min-width: 921px) {
   /* Right to left: the first card is on the right, so it leans in to the
@@ -1754,6 +1757,28 @@ main > .testimonial[data-lock-stop] { min-height: 0; max-height: none; justify-c
   .pc-grid--four .pc-list li { font-size: .86rem; }
   .pc-card--wide { gap: 12px 22px; padding-inline: 22px; }
 }
+/* The products by number of doctors (pricing.html #pillars, 2026-11-30):
+   the doctor switch over four cards in a row, two by two on a narrow
+   desktop, one column on a phone; the wide Everything card under them. */
+/* Room under the footnote, before the quote's hairline. */
+#pillars.pc-four { padding-bottom: 56px; }
+.pc-grid--products { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 921px) and (max-width: 1180px) { .pc-grid--products { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 920px) { .pc-grid--products { grid-template-columns: 1fr; } }
+.pc-docs { margin-top: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.pc-docs[hidden] { display: none; }
+.pc-docs-label { margin: 0; font-size: .95rem; font-weight: 700; color: var(--ink); }
+.pc-docs-btns { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.pc-docs-btns button { min-height: 40px; min-width: 68px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pc-docs-btns button:hover { background: color-mix(in srgb, var(--teal-bright) 16%, transparent); }
+.pc-docs-btns button[aria-pressed="true"] { background: var(--dark); color: #fff; }
+.pc-docs-btns button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+@media (max-width: 420px) { .pc-docs-btns button { padding: 0 11px; font-size: .88rem; } }
+/* Two lines kept for each card's closing line, so the four buttons sit level. */
+.pc-grid--products .pc-card:not(.pc-card--wide) .pc-desc { min-height: 3em; }
+.pc-beyond { margin: 4px 0 0; font-size: .74rem; font-weight: 500; color: var(--ink-soft); }
+.pc-beyond[hidden], .pc-incl [hidden] { display: none; }
+.pc-incl { margin-top: 8px; font-size: .85rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ===== Pricing table (pricing.html #compare-plans) =====
@@ -1887,6 +1912,12 @@ main > .testimonial[data-lock-stop] { min-height: 0; max-height: none; justify-c
 [data-steps].is-in li:nth-child(1)::before { animation-delay: .1s; }
 [data-steps].is-in li:nth-child(2)::before { animation-delay: 1.05s; }
 [data-steps].is-in li:nth-child(3)::before { animation-delay: 2s; }
+/* The pricing page's steps and their button in the site's green with white
+   text (Ron, 2026-11-30). :where keeps the unlit state above in charge. */
+:where(#start) .steps--line li::before { background: var(--teal); color: #fff; }
+:where(#start) .steps--line li + li::after { background: linear-gradient(var(--teal), var(--teal)) no-repeat right center / 100% 100%, var(--line); }
+:where(#start) .btn-teal { background: var(--teal); color: #fff; }
+#start .section-head { margin-bottom: 56px; }
 @keyframes step-pop {
   0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(20, 184, 166, .45); }
   35% { transform: scale(1.18); }
