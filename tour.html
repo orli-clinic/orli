@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="tour">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+    document.documentElement.classList.add('js');
+    // ?print is how tools/gen-tour-pdf.sh opens this page: every slide on
+    // its own page, every film on its finished picture (a11y-still is the
+    // accessibility menu's motion off, which films.js, script.js and
+    // panel-rows.js all honour).
+    if (/[?&]print\b/.test(location.search)) document.documentElement.classList.add('tour-print', 'a11y-still');
+    // Same watchdog as every page: script.js marks the page ready.
+    setTimeout(function () {
+      var d = document.documentElement;
+      if (!d.hasAttribute('data-reveal-ready')) d.classList.remove('js');
+    }, 3000);
+  </script>
+  <!-- Unlisted: sent by hand to clinics, so it stays out of search. Not in
+       the nav, the footer, sitemap.xml, the llms files or any JSON-LD. -->
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="סיור באורלי, בהקלטות מהמערכת עצמה: קביעת פגישות מהאתר, היומן, אוטומציות, צ׳אט, מענה טלפוני וטפסים. הכול ישר ליומן האופטימה." />
+  <title>סיור במוצר | אורלי</title>
+
+  <link rel="preload" href="assets/fonts/heebo-v28-hebrew.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/heebo-v28-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=20261130k" />
+  <link rel="stylesheet" href="a11y.css?v=20261130k" />
+  <link rel="stylesheet" href="films.css?v=20261130k" />
+  <link rel="stylesheet" href="tour.css?v=20261130k" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+
+  <link rel="canonical" href="https://orliclinic.com/tour" />
+  <meta name="theme-color" content="#0f8a86" />
+
+  <!-- The link is the whole point of this page, so its preview matters:
+       a bare URL in a message is a lost handoff. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="אורלי" />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:url" content="https://orliclinic.com/tour" />
+  <meta property="og:title" content="אורלי · סיור במוצר" />
+  <meta property="og:description" content="איך אורלי קובעת פגישות מהאתר, עונה לטלפון ושולחת תזכורות וטפסים, ישר ליומן האופטימה." />
+  <meta property="og:image" content="https://orliclinic.com/assets/brand/orli-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="אורלי · קביעת פגישה באתר המרפאה, ישר ליומן האופטימה" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="אורלי · סיור במוצר" />
+  <meta name="twitter:description" content="איך אורלי קובעת פגישות מהאתר, עונה לטלפון ושולחת תזכורות וטפסים, ישר ליומן האופטימה." />
+  <meta name="twitter:image" content="https://orliclinic.com/assets/brand/orli-og.png" />
+  <script src="a11y.js?v=20261130k"></script>
+</head>
+<body class="tour-page">
+  <header class="tour-top">
+    <a href="/" class="tour-brand" aria-label="אורלי, לאתר">
+      <img src="assets/brand/orli-wordmark-he.png?v=20261130k" width="480" height="151" alt="אורלי" />
+    </a>
+    <div class="tour-tools">
+      <button type="button" class="tour-tool" data-tour-topics>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+        <span>נושאים</span>
+      </button>
+      <button type="button" class="tour-tool" data-tour-share>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span>שלחו</span>
+      </button>
+      <a class="tour-tool" href="assets/tour/orli-tour.pdf" download="אורלי - סיור במוצר.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        <span>PDF</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- THE SLIDES. One on screen at a time (tour.js); without JS they stand
+       one under the other as a plain page. Order (Ron): booking, the
+       calendar, automations, then the rest. Most slides are a real
+       recording of the product (assets/tour/clips, made as
+       tools/record-tour-clips.js describes, on a demo clinic; on paper,
+       a few scenes of each, assets/tour/clips/scenes); the texts, phone,
+       numbers and outage films are copied as-is from features.html (when
+       one changes there, copy it here again). Copy: shipped facts only,
+       פגישה never תור, written for the doctor and the secretary deciding
+       together. -->
+  <main class="tour-deck" data-tour aria-roledescription="מצגת" aria-label="סיור במוצר">
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide tour-cover is-current" id="start" aria-label="פתיחה">
+      <div class="hero tour-hero" aria-hidden="true">
+        <canvas class="hero-canvas" id="heroGradient"></canvas>
+        <div class="hero-veil"></div>
+      </div>
+      <div class="tour-inner tour-inner--cover">
+        <img class="tour-cover-logo" src="assets/brand/orli-wordmark-he.png?v=20261130k" width="480" height="151" alt="" />
+        <p class="tour-kicker">סיור במוצר</p>
+        <h1 class="tour-h tour-h--cover" tabindex="-1">אורלי. <span class="ital">העוזרת החדשה של המרפאה.</span></h1>
+        <p class="tour-lead">עונה לטלפון, קובעת פגישות מהאתר, ושולחת לבד תזכורות, טפסים והזמנות לביקור הבא. כל טופס חתום נשמר מסודר, והכול נכתב ישר ליומן האופטימה שכבר יש לכם.</p>
+        <div class="tour-cover-actions">
+          <button type="button" class="btn-dark lg tour-go" data-tour-next>
+            <span>התחילו את הסיור</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+        </div>
+        <p class="tour-print-only tour-cover-print-note">הסרטונים בסיור מוקלטים מהמערכת עצמה, במרפאת דמו עם שמות בדויים.</p>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide tour-slide--clip" id="booking" aria-label="קביעת פגישות מהאתר">
+      <div class="tour-inner tour-inner--clip">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>01</b> קביעת פגישות מהאתר</p>
+          <h2 class="tour-h" tabindex="-1">המטופלים קובעים בעצמם. <span class="ital">ישר לאופטימה.</span></h2>
+          <ul class="tour-list">
+            <li>כפתור "לקביעת פגישה" באתר שלכם. עובד 24/7</li>
+            <li>בוחרים רופא, טיפול, יום ושעה, בכמה לחיצות</li>
+            <li>רק שעות שבאמת פנויות ביומן של המרפאה</li>
+            <li>קוד אימות במייל, בלי סיסמה ובלי הרשמה</li>
+            <li>הפגישה נכנסת לאופטימה לבד</li>
+            <li>אישור במייל ותזכורת ב-SMS, עם קישור לשינוי או ביטול</li>
+          </ul>
+        </div>
+        <div class="tour-media">
+          <figure class="tour-clip tour-clip--screen tour-clip--wide" data-clip>
+            <div class="tour-clip-frame">
+              <div class="tour-clip-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="tour-clip-screen">
+                <video src="assets/tour/clips/site-desktop.mp4?v=20261130k" data-poster="assets/tour/clips/site-desktop.jpg?v=20261130k" muted playsinline preload="none" controls aria-label="הקלטה: באתר של מרפאה לוחצים על לקביעת פגישה, בוחרים רופא, טיפול, יום ושעה, מאמתים במייל, והפגישה נקבעת"></video>
+                <button type="button" class="tour-clip-big" data-clip-play aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+              </div>
+            </div>
+            <div class="tour-clip-scenes" aria-hidden="true"><img data-src="assets/tour/clips/scenes/site-desktop-1.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/site-desktop-2.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/site-desktop-3.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/site-desktop-4.jpg?v=20261130k" alt="" /></div>
+            <div class="tour-clip-controls">
+              <button type="button" class="tour-clip-btn" data-clip-play data-clip-toggle aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="tc-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+              <div class="tour-clip-track" data-clip-track aria-hidden="true"><i data-clip-fill></i></div>
+              <button type="button" class="tour-clip-btn" data-clip-full aria-label="הסרטון במסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </figure>
+          <figure class="tour-clip tour-clip--phone tour-clip--narrow" data-clip>
+            <div class="tour-clip-frame">
+              
+              <div class="tour-clip-screen">
+                <video src="assets/tour/clips/widget-phone.mp4?v=20261130k" data-poster="assets/tour/clips/widget-phone.jpg?v=20261130k" muted playsinline preload="none" controls aria-label="הקלטה בטלפון: בוחרים רופא, טיפול, יום ושעה, מאמתים במייל, והפגישה נקבעת"></video>
+                <button type="button" class="tour-clip-big" data-clip-play aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+              </div>
+            </div>
+            <div class="tour-clip-scenes" aria-hidden="true"><img data-src="assets/tour/clips/scenes/widget-phone-1.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/widget-phone-2.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/widget-phone-3.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/widget-phone-4.jpg?v=20261130k" alt="" /></div>
+            <div class="tour-clip-controls">
+              <button type="button" class="tour-clip-btn" data-clip-play data-clip-toggle aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="tc-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+              <div class="tour-clip-track" data-clip-track aria-hidden="true"><i data-clip-fill></i></div>
+              <button type="button" class="tour-clip-btn" data-clip-full aria-label="הסרטון במסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide tour-slide--clip" id="calendar" aria-label="היומן">
+      <div class="tour-inner tour-inner--clip">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>02</b> היומן</p>
+          <h2 class="tour-h" tabindex="-1">כל הפגישות של המרפאה, <span class="ital">ביומן אחד.</span></h2>
+          <ul class="tour-list">
+            <li>היומן וכל המערכת אונליין, מהמחשב ומהטלפון</li>
+            <li>פגישות מהמזכירות, מהאתר, מהצ׳אט ומהטלפון, יחד</li>
+            <li>סינון לפי רופא, ותצוגת יום, שבוע ורשימה</li>
+            <li>לחיצה על פגישה מציגה את כל הפרטים ומצב הטופס</li>
+            <li>גוררים או מבטלים, והמטופל מקבל מייל</li>
+            <li>קובעים פגישה חדשה ישר מהיומן</li>
+          </ul>
+        </div>
+        <div class="tour-media">
+          <figure class="tour-clip tour-clip--screen tour-clip--with-phone" data-clip>
+            <div class="tour-clip-frame">
+              <div class="tour-clip-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="tour-clip-screen">
+                <video src="assets/tour/clips/calendar-desktop.mp4?v=20261130k" data-poster="assets/tour/clips/calendar-desktop.jpg?v=20261130k" muted playsinline preload="none" controls aria-label="הקלטה של היומן: סינון לפי רופא, פרטי פגישה, הזזת פגישה בגרירה, ביטול, תצוגת יום, רשימה ושבוע, ופגישה חדשה"></video>
+                <button type="button" class="tour-clip-big" data-clip-play aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+              </div>
+            </div>
+            <div class="tour-clip-scenes" aria-hidden="true"><img data-src="assets/tour/clips/scenes/calendar-desktop-1.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/calendar-desktop-2.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/calendar-desktop-3.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/calendar-desktop-4.jpg?v=20261130k" alt="" /></div>
+            <div class="tour-clip-controls">
+              <button type="button" class="tour-clip-btn" data-clip-play data-clip-toggle aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="tc-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+              <div class="tour-clip-track" data-clip-track aria-hidden="true"><i data-clip-fill></i></div>
+              <button type="button" class="tour-clip-btn" data-clip-full aria-label="הסרטון במסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+            <div class="tour-clip-peek"><img src="assets/tour/clips/phone-calendar.jpg?v=20261130k" width="600" height="1138" alt="אותו יומן, במסך של טלפון" /></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide tour-slide--clip" id="automations" aria-label="אוטומציות">
+      <div class="tour-inner tour-inner--clip">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>03</b> אוטומציות</p>
+          <h2 class="tour-h" tabindex="-1">מגדירים פעם אחת. <span class="ital">אורלי שולחת בזמן.</span></h2>
+          <ul class="tour-list">
+            <li>תזכורת לפני כל פגישה, בזמן שאתם בוחרים</li>
+            <li>טופס לפני הפגישה נשלח לבד, ותזכורת למי ששכח</li>
+            <li>טופס אחרי הפגישה, הזמנה לחזור וסדרת טיפולים</li>
+            <li>ההודעות בנוסח שלכם, עם תצוגה מקדימה</li>
+          </ul>
+        </div>
+        <div class="tour-media">
+          <figure class="tour-clip tour-clip--screen" data-clip>
+            <div class="tour-clip-frame">
+              <div class="tour-clip-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="tour-clip-screen">
+                <video src="assets/tour/clips/automations-desktop.mp4?v=20261130k" data-poster="assets/tour/clips/automations-desktop.jpg?v=20261130k" muted playsinline preload="none" controls aria-label="הקלטה של האוטומציות: תזכורת לפני פגישה, טפסים לפני ואחרי הפגישה, הזמנה לחזור, ונוסח ההודעה"></video>
+                <button type="button" class="tour-clip-big" data-clip-play aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+              </div>
+            </div>
+            <div class="tour-clip-scenes" aria-hidden="true"><img data-src="assets/tour/clips/scenes/automations-desktop-1.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/automations-desktop-2.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/automations-desktop-3.jpg?v=20261130k" alt="" /></div>
+            <div class="tour-clip-controls">
+              <button type="button" class="tour-clip-btn" data-clip-play data-clip-toggle aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="tc-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+              <div class="tour-clip-track" data-clip-track aria-hidden="true"><i data-clip-fill></i></div>
+              <button type="button" class="tour-clip-btn" data-clip-full aria-label="הסרטון במסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide" id="texts" aria-label="ההודעות בטלפון של המטופל">
+      <div class="tour-inner">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>04</b> בטלפון של המטופל</p>
+          <h2 class="tour-h" tabindex="-1">ההודעה הנכונה, <span class="ital">בזמן הנכון.</span></h2>
+          <ul class="tour-list">
+            <li>תזכורת לכל פגישה, גם לזו שנקבעה באופטימה</li>
+            <li>הצהרת בריאות לפני הפגישה, בחתימה באצבע בטלפון</li>
+            <li>נשלחות מהמספר של המרפאה, ולא בלילה ולא בשבת</li>
+            <li>אתם כותבים את הנוסח, ואורלי מוסיפה את הקישור</li>
+          </ul>
+        </div>
+        <div class="tour-media">
+          <!-- The texts a patient gets, in the product's own built-in words
+               (orli-calendar: sms_templates.py DEFAULT_SENTENCES with their
+               link tails in pre_visit_delivery.py and follow_up_text.py),
+               and the form the first link opens (the widget's health
+               statement page: i18n.ts health*, health_form_generic.py).
+               Played by tour.js ("the texts film"). -->
+          <div class="film film-sms" data-sms-film data-fill role="img" aria-label="הטלפון של המטופלת: הודעה מהמרפאה עם טופס לפני הפגישה, הטופס נפתח, ממולא ונחתם באצבע; אחר כך תזכורת יום לפני, טופס אחרי הביקור, ואחרי חצי שנה הזמנה לקבוע שוב">
+            <div class="film-frame">
+              <div class="fsm-head">
+                <span class="fsm-avatar">S</span>
+                <div><b>Smiley</b><small>מרפאת סמיילי · SMS</small></div>
+              </div>
+              <div class="fsm-body">
+                <p class="fsm-when" data-sms-step="1">3 ימים לפני הפגישה</p>
+                <p class="fsm-msg" data-sms-step="1">שלום דנה, לקראת הפגישה שלך במרפאת סמיילי ביום רביעי, 23.9 ב-10:30 נבקש למלא טופס קצר: <span class="fsm-link" data-sms-link>https://booking.orliclinic.com/f/Hq7tR2mXc9P<b class="f-tap"></b></span></p>
+                <p class="fsm-when" data-sms-step="2">יום לפני</p>
+                <p class="fsm-msg" data-sms-step="2">שלום דנה, תזכורת: יש לך פגישה במרפאת סמיילי ביום רביעי, 23.9 ב-10:30. לשינוי או ביטול: <span class="fsm-link">https://booking.orliclinic.com/f/K2pw8ZsN4dQ</span></p>
+                <p class="fsm-when" data-sms-step="3">אחרי הביקור</p>
+                <p class="fsm-msg" data-sms-step="3">שלום דנה, בהמשך לביקור שלך במרפאת סמיילי ביום רביעי, 23.9, נבקש למלא טופס קצר: <span class="fsm-link">https://booking.orliclinic.com/f/Tm3vX9cR7aL</span></p>
+                <p class="fsm-when" data-sms-step="4">חצי שנה אחרי</p>
+                <p class="fsm-msg" data-sms-step="4">שלום דנה, הגיע הזמן לקבוע את הפגישה הבאה במרפאת סמיילי: <span class="fsm-link">https://booking.orliclinic.com/f/Bw6nQ4hY2kE</span> להסרה: <span class="fsm-link">https://booking.orliclinic.com/f/Zr8cJ5tP1mV</span></p>
+              </div>
+              <!-- The form the first link opens, on the patient's phone. -->
+              <div class="fsm-form" aria-hidden="true">
+                <div class="fsm-form-bar"><span>booking.orliclinic.com</span></div>
+                <div class="fsm-form-page">
+                  <b class="fsm-form-title">הצהרת בריאות</b>
+                  <small class="fsm-form-visit">לפגישה במרפאת סמיילי, יום רביעי, 23 בספטמבר בשעה 10:30</small>
+                  <p class="fsm-form-hello">שלום דנה,</p>
+                  <div class="fsm-q" data-sms-q="1">
+                    <span>נוטלים תרופות באופן קבוע, כולל מדללי דם?</span>
+                    <span class="fsm-yn"><i>כן</i><i class="is-no">לא<b class="f-tap"></b></i></span>
+                  </div>
+                  <div class="fsm-q" data-sms-q="2">
+                    <span>ידועה רגישות או אלרגיה (לתרופות, לחומרי הרדמה, ללטקס)?</span>
+                    <span class="fsm-yn"><i>כן</i><i class="is-no">לא<b class="f-tap"></b></i></span>
+                  </div>
+                  <div class="fsm-sign">
+                    <span>חתימה</span>
+                    <div class="fsm-sign-box">
+                      <small>חתמו באצבע בתוך המסגרת</small>
+                      <svg viewBox="0 0 200 60" aria-hidden="true"><path d="M14 40c10-22 18-26 22-14 3 9-4 18 4 12 9-7 12-22 18-16 5 5-2 16 6 13 8-3 10-15 16-11 5 4 1 12 8 10 9-3 14-12 22-10 6 2 4 9 12 8 8-1 14-6 22-8 8-2 14 1 22-2"/></svg>
+                    </div>
+                  </div>
+                  <span class="fsm-submit">שליחת הטופס<b class="f-tap"></b></span>
+                </div>
+                <div class="fsm-sent">
+                  <span class="f-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span>
+                  <b>תודה, הטופס נשלח למרפאה.</b>
+                  <small>אפשר לסגור את העמוד. נתראה בפגישה.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide tour-slide--clip" id="chat" aria-label="צ׳אט באתר">
+      <div class="tour-inner">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>05</b> צ׳אט באתר</p>
+          <h2 class="tour-h" tabindex="-1">עונה על כל שאלה. <span class="ital">רק מהמידע של המרפאה.</span></h2>
+          <ul class="tour-list">
+            <li>עונה מיד על שאלות על הטיפולים והמרפאה, 24/7</li>
+            <li>לומדת ממה שהמרפאה בחרה. לא ממציאה ולא מאבחנת</li>
+            <li>מציעה שעות פנויות וקובעת את הפגישה בתוך השיחה</li>
+            <li>אורלי מעבירה את הפנייה לצוות</li>
+          </ul>
+        </div>
+        <div class="tour-media">
+          <figure class="tour-clip tour-clip--phone" data-clip>
+            <div class="tour-clip-frame">
+              
+              <div class="tour-clip-screen">
+                <video src="assets/tour/clips/chat-phone.mp4?v=20261130k" data-poster="assets/tour/clips/chat-phone.jpg?v=20261130k" muted playsinline preload="none" controls aria-label="הקלטה של הצ׳אט בטלפון: שאלה על ייעוץ ראשוני, תשובה מהמידע של המרפאה, שעות פנויות, והפגישה נקבעת"></video>
+                <button type="button" class="tour-clip-big" data-clip-play aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+              </div>
+            </div>
+            <div class="tour-clip-scenes" aria-hidden="true"><img data-src="assets/tour/clips/scenes/chat-phone-1.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/chat-phone-2.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/chat-phone-3.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/chat-phone-4.jpg?v=20261130k" alt="" /></div>
+            <div class="tour-clip-controls">
+              <button type="button" class="tour-clip-btn" data-clip-play data-clip-toggle aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="tc-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+              <div class="tour-clip-track" data-clip-track aria-hidden="true"><i data-clip-fill></i></div>
+              <button type="button" class="tour-clip-btn" data-clip-full aria-label="הסרטון במסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide" id="phone" aria-label="מענה טלפוני">
+      <div class="tour-inner">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>06</b> מענה טלפוני</p>
+          <h2 class="tour-h" tabindex="-1">אף אחד לא פנוי לענות? <span class="ital">אורלי עונה.</span></h2>
+          <ul class="tour-list">
+            <li>עונה כשהקו תפוס או כשהמרפאה סגורה. אתם בוחרים מתי</li>
+            <li>מוצאת שעה פנויה וקובעת את הפגישה באותה שיחה</li>
+            <li>המטופל מקבל הודעה עם פרטי הפגישה</li>
+            <li>בקשה לדבר עם הרופא מחכה לצוות במסך הניהול</li>
+          </ul>
+          <p class="tour-note tour-note--call">לחצו על "האזינו לשיחה" ושמעו שיחה לדוגמה.</p>
+        </div>
+        <div class="tour-media">
+          <div class="film film-call" data-film="call">
+          <div class="film-frame" role="img" aria-label="שיחת טלפון למרפאה: אף אחד לא פנוי, אורלי עונה, מוצאת שעה פנויה, הפגישה נקבעת והמטופל מקבל הודעה">
+            <div class="fp-sms"><b>מרפאת סמיילי</b>הפגישה נקבעה ליום רביעי בשעה 10:30</div>
+            <div class="fp-status"><span class="fp-s1">שיחה נכנסת למרפאה</span><span class="fp-s2">אורלי עונה</span><span class="fp-s3">השיחה הסתיימה</span></div>
+            <div class="fp-avatar"><i class="fp-ring"></i><i class="fp-ring"></i><img src="assets/brand/favicon-64.png" alt="" width="64" height="64" /></div>
+            <div class="fp-time" dir="ltr">00:00</div>
+            <div class="fp-stage">
+              <div class="fp-talk">
+                <div class="fp-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="fp-lines">
+                  <p class="fp-line"><b>אורלי</b>שלום, הגעתם למרפאת סמיילי. אני אורלי, העוזרת הדיגיטלית של המרפאה. איך אפשר לעזור?</p>
+                  <p class="fp-line me"><b>מטופל</b>היי, רציתי לקבוע ניקוי שיניים, אם יש משהו השבוע.</p>
+                  <p class="fp-line"><b>אורלי</b>רגע, אני בודקת ביומן. יש ביום רביעי בעשר וחצי בבוקר, או ביום חמישי בארבע אחרי הצהריים. מה מתאים לך?</p>
+                  <p class="fp-line me"><b>מטופל</b>רביעי בעשר וחצי.</p>
+                  <p class="fp-line"><b>אורלי</b>מעולה. מה השם המלא?</p>
+                  <p class="fp-line me"><b>מטופל</b>עומר אלון.</p>
+                  <p class="fp-line"><b>אורלי</b>אז עומר אלון, ביום רביעי בעשר וחצי. נכון?</p>
+                  <p class="fp-line me"><b>מטופל</b>כן, תודה.</p>
+                  <p class="fp-line"><b>אורלי</b>קבעתי. שלחתי לך הודעה עם הפרטים. יום טוב!</p>
+                </div>
+              </div>
+              <div class="fp-done">
+                <span class="f-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span>
+                <b>הפגישה נקבעה</b>
+                <small>ניקוי שיניים · ד"ר שגיא</small>
+                <small>יום רביעי · 10:30</small>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="fp-listen" hidden>
+            <svg class="fp-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            <svg class="fp-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+            <span>האזינו לשיחה</span>
+          </button>
+          <audio class="fp-audio" preload="none" src="assets/audio/sample-call.mp3?v=20261130k"></audio>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide tour-slide--clip" id="bell" aria-label="התראות">
+      <div class="tour-inner tour-inner--clip">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>07</b> התראות</p>
+          <h2 class="tour-h" tabindex="-1">שום דבר <span class="ital">לא הולך לאיבוד.</span></h2>
+          <ul class="tour-list">
+            <li>כל פגישה חדשה מופיעה בהתראות, מכל ערוץ</li>
+            <li>בקשות לחזרה מחכות בראש הרשימה עד לטיפול</li>
+            <li>לחיצה פותחת את הפגישה ביומן</li>
+            <li>אפשר לקבל את העדכונים גם במייל</li>
+          </ul>
+        </div>
+        <div class="tour-media">
+          <figure class="tour-clip tour-clip--screen" data-clip>
+            <div class="tour-clip-frame">
+              <div class="tour-clip-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="tour-clip-screen">
+                <video src="assets/tour/clips/bell-desktop.mp4?v=20261130k" data-poster="assets/tour/clips/bell-desktop.jpg?v=20261130k" muted playsinline preload="none" controls aria-label="הקלטה של ההתראות: בקשה של מטופלת שיחזרו אליה, פגישות חדשות, ופתיחת פגישה ביומן"></video>
+                <button type="button" class="tour-clip-big" data-clip-play aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+              </div>
+            </div>
+            <div class="tour-clip-scenes" aria-hidden="true"><img data-src="assets/tour/clips/scenes/bell-desktop-1.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/bell-desktop-2.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/bell-desktop-3.jpg?v=20261130k" alt="" /></div>
+            <div class="tour-clip-controls">
+              <button type="button" class="tour-clip-btn" data-clip-play data-clip-toggle aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="tc-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+              <div class="tour-clip-track" data-clip-track aria-hidden="true"><i data-clip-fill></i></div>
+              <button type="button" class="tour-clip-btn" data-clip-full aria-label="הסרטון במסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide tour-slide--clip" id="inbox" aria-label="פניות ושיחות">
+      <div class="tour-inner tour-inner--clip">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>08</b> פניות ושיחות</p>
+          <h2 class="tour-h" tabindex="-1">כל שיחה מתועדת. <span class="ital">כל בקשה מקבלת מענה.</span></h2>
+          <ul class="tour-list">
+            <li>בקשות חזרה: מי, למה, וכל השיחה מתועדת</li>
+            <li>כותבים מה נעשה ומסמנים כטופל</li>
+            <li>כל שיחת טלפון: מה נאמר ואיך היא הסתיימה</li>
+            <li>כל שיחת צ׳אט באתר, מההתחלה ועד הפגישה</li>
+          </ul>
+        </div>
+        <div class="tour-media">
+          <figure class="tour-clip tour-clip--screen" data-clip>
+            <div class="tour-clip-frame">
+              <div class="tour-clip-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="tour-clip-screen">
+                <video src="assets/tour/clips/inbox-desktop.mp4?v=20261130k" data-poster="assets/tour/clips/inbox-desktop.jpg?v=20261130k" muted playsinline preload="none" controls aria-label="הקלטה של הפניות: בקשת חזרה שנענתה וסומנה כטופלה, שיחות הטלפון ושיחות הצ׳אט"></video>
+                <button type="button" class="tour-clip-big" data-clip-play aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+              </div>
+            </div>
+            <div class="tour-clip-scenes" aria-hidden="true"><img data-src="assets/tour/clips/scenes/inbox-desktop-1.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/inbox-desktop-2.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/inbox-desktop-3.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/inbox-desktop-4.jpg?v=20261130k" alt="" /></div>
+            <div class="tour-clip-controls">
+              <button type="button" class="tour-clip-btn" data-clip-play data-clip-toggle aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="tc-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+              <div class="tour-clip-track" data-clip-track aria-hidden="true"><i data-clip-fill></i></div>
+              <button type="button" class="tour-clip-btn" data-clip-full aria-label="הסרטון במסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide tour-slide--clip" id="patients" aria-label="מטופלים">
+      <div class="tour-inner tour-inner--clip">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>09</b> מטופלים</p>
+          <h2 class="tour-h" tabindex="-1">כל מטופל, <span class="ital">עם כל ההיסטוריה.</span></h2>
+          <ul class="tour-list">
+            <li>כל המטופלים, עם חיפוש לפי שם או טלפון</li>
+            <li>כרטיס מטופל: הפגישה הבאה, ביקורים וטפסים</li>
+            <li>ציר זמן של ביקורים, טפסים והודעות, עם סינון</li>
+            <li>ההסכמה לקבל עדכונים נשמרת, עם התאריך</li>
+          </ul>
+        </div>
+        <div class="tour-media">
+          <figure class="tour-clip tour-clip--screen" data-clip>
+            <div class="tour-clip-frame">
+              <div class="tour-clip-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="tour-clip-screen">
+                <video src="assets/tour/clips/patients-desktop.mp4?v=20261130k" data-poster="assets/tour/clips/patients-desktop.jpg?v=20261130k" muted playsinline preload="none" controls aria-label="הקלטה של המטופלים: חיפוש, כרטיס מטופלת, הסכמה לעדכונים וציר הזמן"></video>
+                <button type="button" class="tour-clip-big" data-clip-play aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+              </div>
+            </div>
+            <div class="tour-clip-scenes" aria-hidden="true"><img data-src="assets/tour/clips/scenes/patients-desktop-1.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/patients-desktop-2.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/patients-desktop-3.jpg?v=20261130k" alt="" /></div>
+            <div class="tour-clip-controls">
+              <button type="button" class="tour-clip-btn" data-clip-play data-clip-toggle aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="tc-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+              <div class="tour-clip-track" data-clip-track aria-hidden="true"><i data-clip-fill></i></div>
+              <button type="button" class="tour-clip-btn" data-clip-full aria-label="הסרטון במסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide tour-slide--clip" id="send" aria-label="שליחה למטופל">
+      <div class="tour-inner tour-inner--clip">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>10</b> שליחה למטופל</p>
+          <h2 class="tour-h" tabindex="-1">טופס או תזכורת, <span class="ital">בלחיצה אחת.</span></h2>
+          <ul class="tour-list">
+            <li>טופס או תזכורת, בלחיצה, מתוך כרטיס המטופל</li>
+            <li>רואים את ההודעה לפני שהיא יוצאת</li>
+            <li>נשלח ב-SMS, ומי שאין לו נייד מקבל מייל</li>
+          </ul>
+        </div>
+        <div class="tour-media">
+          <figure class="tour-clip tour-clip--screen" data-clip>
+            <div class="tour-clip-frame">
+              <div class="tour-clip-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="tour-clip-screen">
+                <video src="assets/tour/clips/send-desktop.mp4?v=20261130k" data-poster="assets/tour/clips/send-desktop.jpg?v=20261130k" muted playsinline preload="none" controls aria-label="הקלטה: שליחת טופס למטופלת מתוך הכרטיס שלה, עם ההודעה לפני שהיא יוצאת"></video>
+                <button type="button" class="tour-clip-big" data-clip-play aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+              </div>
+            </div>
+            <div class="tour-clip-scenes" aria-hidden="true"><img data-src="assets/tour/clips/scenes/send-desktop-1.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/send-desktop-2.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/send-desktop-3.jpg?v=20261130k" alt="" /></div>
+            <div class="tour-clip-controls">
+              <button type="button" class="tour-clip-btn" data-clip-play data-clip-toggle aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="tc-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+              <div class="tour-clip-track" data-clip-track aria-hidden="true"><i data-clip-fill></i></div>
+              <button type="button" class="tour-clip-btn" data-clip-full aria-label="הסרטון במסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide tour-slide--clip" id="forms" aria-label="יצירת טפסים">
+      <div class="tour-inner tour-inner--clip">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>11</b> יצירת טפסים</p>
+          <h2 class="tour-h" tabindex="-1">טופס חדש בדקה. <span class="ital">בעזרת AI.</span></h2>
+          <ul class="tour-list">
+            <li>מתחילים מ-PDF או צילום, בעזרת AI, או מטופס ריק</li>
+            <li>כותבים משפט אחד, ומקבלים טיוטה לעריכה</li>
+            <li>הצהרת בריאות מוכנה, וכל שאלה ניתנת לשינוי</li>
+            <li>מוסיפים שאלות: בחירה, טקסט, תאריך, תיבת סימון</li>
+            <li>תצוגה מקדימה בטלפון ובמחשב, וגם באנגלית</li>
+          </ul>
+        </div>
+        <div class="tour-media">
+          <figure class="tour-clip tour-clip--screen" data-clip>
+            <div class="tour-clip-frame">
+              <div class="tour-clip-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="tour-clip-screen">
+                <video src="assets/tour/clips/forms-new-desktop.mp4?v=20261130k" data-poster="assets/tour/clips/forms-new-desktop.jpg?v=20261130k" data-more="assets/tour/clips/forms-edit-desktop.mp4?v=20261130k" muted playsinline preload="none" controls aria-label="הקלטה: טופס חדש בעזרת AI ממשפט אחד ותצוגה מקדימה, ואחר כך עריכת הצהרת הבריאות, הוספת שאלה ותצוגה באנגלית"></video>
+                <button type="button" class="tour-clip-big" data-clip-play aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+              </div>
+            </div>
+            <div class="tour-clip-scenes" aria-hidden="true"><img data-src="assets/tour/clips/scenes/forms-new-desktop-1.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/forms-new-desktop-3.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/forms-edit-desktop-2.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/forms-edit-desktop-3.jpg?v=20261130k" alt="" /></div>
+            <div class="tour-clip-controls">
+              <button type="button" class="tour-clip-btn" data-clip-play data-clip-toggle aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="tc-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+              <div class="tour-clip-track" data-clip-track aria-hidden="true"><i data-clip-fill></i></div>
+              <button type="button" class="tour-clip-btn" data-clip-full aria-label="הסרטון במסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide tour-slide--clip" id="files" aria-label="הטפסים החתומים">
+      <div class="tour-inner tour-inner--clip">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>12</b> הטפסים החתומים</p>
+          <h2 class="tour-h" tabindex="-1">כל טופס חתום נשמר. <span class="ital">מסודר בתיקיות.</span></h2>
+          <ul class="tour-list">
+            <li>תיקייה לכל טופס, או כל הטפסים ברשימה אחת</li>
+            <li>חיפוש לפי שם או טלפון, וסינון לפי מטפל ותאריך</li>
+            <li>כל טופס נפתח כמסמך חתום, עם תאריך ושעה</li>
+            <li>רואים מי פתח כל טופס ומתי</li>
+            <li>מדפיסים או שומרים כמה טפסים יחד ל-PDF</li>
+          </ul>
+        </div>
+        <div class="tour-media">
+          <figure class="tour-clip tour-clip--screen" data-clip>
+            <div class="tour-clip-frame">
+              <div class="tour-clip-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="tour-clip-screen">
+                <video src="assets/tour/clips/files-desktop.mp4?v=20261130k" data-poster="assets/tour/clips/files-desktop.jpg?v=20261130k" muted playsinline preload="none" controls aria-label="הקלטה של הטפסים החתומים: תיקייה לכל טופס, כל הטפסים ברשימה, חיפוש וסינון, טופס חתום עם החתימה, וייצוא של כמה טפסים יחד ל-PDF"></video>
+                <button type="button" class="tour-clip-big" data-clip-play aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+              </div>
+            </div>
+            <div class="tour-clip-scenes" aria-hidden="true"><img data-src="assets/tour/clips/scenes/files-desktop-1.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/files-desktop-2.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/files-desktop-3.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/files-desktop-4.jpg?v=20261130k" alt="" /></div>
+            <div class="tour-clip-controls">
+              <button type="button" class="tour-clip-btn" data-clip-play data-clip-toggle aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="tc-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+              <div class="tour-clip-track" data-clip-track aria-hidden="true"><i data-clip-fill></i></div>
+              <button type="button" class="tour-clip-btn" data-clip-full aria-label="הסרטון במסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide tour-slide--clip" id="look" aria-label="המראה שלכם">
+      <div class="tour-inner tour-inner--clip">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>13</b> המראה שלכם</p>
+          <h2 class="tour-h" tabindex="-1">נראה כמו המרפאה שלכם. <span class="ital">מדבר במילים שלכם.</span></h2>
+          <ul class="tour-list">
+            <li>לוגו, צבעים וגופן, ורואים את השינוי מיד</li>
+            <li>בוחרים איפה הכפתור יופיע באתר</li>
+            <li>כל מייל ו-SMS למטופלים, בנוסח שלכם</li>
+          </ul>
+        </div>
+        <div class="tour-media">
+          <figure class="tour-clip tour-clip--screen" data-clip>
+            <div class="tour-clip-frame">
+              <div class="tour-clip-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="tour-clip-screen">
+                <video src="assets/tour/clips/look-desktop.mp4?v=20261130k" data-poster="assets/tour/clips/look-desktop.jpg?v=20261130k" muted playsinline preload="none" controls aria-label="הקלטה של העיצוב: צבעים, גופן, מיקום הכפתור באתר ונוסח ההודעות"></video>
+                <button type="button" class="tour-clip-big" data-clip-play aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+              </div>
+            </div>
+            <div class="tour-clip-scenes" aria-hidden="true"><img data-src="assets/tour/clips/scenes/look-desktop-1.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/look-desktop-2.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/look-desktop-3.jpg?v=20261130k" alt="" /><img data-src="assets/tour/clips/scenes/look-desktop-4.jpg?v=20261130k" alt="" /></div>
+            <div class="tour-clip-controls">
+              <button type="button" class="tour-clip-btn" data-clip-play data-clip-toggle aria-label="הפעלת הסרטון"><svg class="tc-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="tc-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+              <div class="tour-clip-track" data-clip-track aria-hidden="true"><i data-clip-fill></i></div>
+              <button type="button" class="tour-clip-btn" data-clip-full aria-label="הסרטון במסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide" id="numbers" aria-label="נתונים">
+      <div class="tour-inner">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>14</b> נתונים</p>
+          <h2 class="tour-h" tabindex="-1">כל מה שקורה במרפאה, <span class="ital">במסך אחד.</span></h2>
+          <ul class="tour-list">
+            <li>כמה פגישות נקבעו, בוטלו ושונו, מול התקופה הקודמת</li>
+            <li>מתי המטופלים באמת קובעים, ואילו טיפולים מבוקשים</li>
+            <li>מאיפה הגיעו הפגישות: האתר, הצ׳אט או הצוות</li>
+          </ul>
+          <p class="tour-note">המספרים בסרטון לדוגמה.</p>
+        </div>
+        <div class="tour-media">
+          <div class="film film-stats" data-film="stats" role="img" aria-label="דשבורד בשלושה מסכים: פגישות שנקבעו, שעות יומן שמולאו וביטולים לעומת החודש שלפני עם פגישות לפי יום; מאיפה הגיעו ההזמנות וסוגי הטיפולים; באיזו שעה מטופלים קובעים והגעה לפגישות">
+          <div class="film-frame">
+            <div class="fs-head"><b>נתונים וביצועים</b><div class="fs-pills" aria-hidden="true"><span>7 ימים</span><span class="on">30 יום</span><span>90 יום</span></div></div>
+            <div class="fs-stage">
+              <!-- Screen 1: the month in numbers, and the days. -->
+              <div class="fs-scene" data-s="1">
+                <div class="fs-tiles">
+                  <div class="fs-tile"><div class="l">פגישות שנקבעו</div><div class="v" data-count="184">0</div><div class="d">▲ 23% לעומת 30 הימים שלפני</div></div>
+                  <div class="fs-tile"><div class="l">שעות יומן שמולאו</div><div class="v" data-count="112">0</div><div class="d">▲ 18% לעומת 30 הימים שלפני</div></div>
+                  <div class="fs-tile"><div class="l">ביטולים</div><div class="v" data-count="7">0</div><div class="d">▼ 36% לעומת 30 הימים שלפני</div></div>
+                </div>
+                <div class="fs-chart">
+                  <h5>פגישות לפי יום</h5>
+                  <div class="fs-bars" aria-hidden="true">
+                    <i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:44%"></i><i style="--h:68%"></i><i style="--h:58%"></i><i style="--h:12%"></i><i style="--h:6%"></i>
+                    <i style="--h:50%"></i><i style="--h:76%"></i><i style="--h:62%"></i><i style="--h:88%"></i><i style="--h:72%"></i><i style="--h:16%"></i><i style="--h:8%"></i>
+                    <div class="fs-avg"></div>
+                  </div>
+                  <div class="fs-legend"><span><i></i>פגישות</span><span><i class="avg"></i>ממוצע 7 ימים</span></div>
+                </div>
+              </div>
+              <!-- Screen 2: where the bookings came from, and what was booked. -->
+              <div class="fs-scene fs-scene--two" data-s="2">
+                <div class="fs-chart fs-chart--donut">
+                  <h5>מאיפה הגיעו ההזמנות</h5>
+                  <div class="fs-donut-wrap">
+                    <svg class="fs-donut" viewBox="0 0 120 120" aria-hidden="true">
+                      <circle class="fs-ring" cx="60" cy="60" r="44"/>
+                      <circle class="fs-slice" cx="60" cy="60" r="44" style="--len:182.4;--off:0;--c:#119a95"/>
+                      <circle class="fs-slice" cx="60" cy="60" r="44" style="--len:71.9;--off:-182.4;--c:#c9712b"/>
+                      <circle class="fs-slice" cx="60" cy="60" r="44" style="--len:22.2;--off:-254.3;--c:#5a6fb5"/>
+                      <text class="fs-donut-n" x="60" y="57">184</text>
+                      <text class="fs-donut-l" x="60" y="72">הזמנות</text>
+                    </svg>
+                    <div class="fs-keys">
+                      <div><i style="background:#119a95"></i>טופס הזמנה באתר<b>121</b></div>
+                      <div><i style="background:#c9712b"></i>צ׳אטבוט<b>47</b></div>
+                      <div><i style="background:#5a6fb5"></i>הצוות ביומן<b>16</b></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="fs-chart">
+                  <h5>סוגי טיפולים</h5>
+                  <div class="fs-hbars" aria-hidden="true">
+                    <div><span>ניקוי אבנית</span><i style="--w:100%"></i><b>61</b></div>
+                    <div><span>ייעוץ ראשוני</span><i style="--w:72%"></i><b>44</b></div>
+                    <div><span>ביקורת</span><i style="--w:54%"></i><b>33</b></div>
+                    <div><span>הלבנת שיניים</span><i style="--w:38%"></i><b>23</b></div>
+                    <div><span>אחר</span><i style="--w:38%;background:#9fb3ae"></i><b>23</b></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Screen 3: when patients book (not when they come), and who showed up. -->
+              <div class="fs-scene" data-s="3">
+                <div class="fs-chart">
+                  <h5>באיזו שעה מטופלים קובעים</h5>
+                  <div class="fs-bars fs-bars--hours" aria-hidden="true">
+                    <i style="--h:6%"></i><i style="--h:3%"></i><i style="--h:4%"></i><i style="--h:14%"></i><i style="--h:40%"></i><i style="--h:36%"></i>
+                    <i style="--h:34%"></i><i style="--h:30%"></i><i style="--h:44%"></i><i style="--h:70%"></i><i class="peak" style="--h:92%"></i><i style="--h:48%"></i>
+                    <span class="fs-call">השיא בערב, אחרי שהמרפאה סגורה</span>
+                  </div>
+                  <div class="fs-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>22</span></div>
+                </div>
+                <div class="fs-chart fs-chart--thin">
+                  <h5>הגעה לפגישות</h5>
+                  <div class="fs-stack" aria-hidden="true"><span style="--p:83%;background:#119a95"></span><span style="--p:4%;background:#a8503f"></span><span style="--p:13%;background:#cfcabd"></span></div>
+                  <div class="fs-keys fs-keys--row"><div><i style="background:#119a95"></i>הגיעו<b>128</b></div><div><i style="background:#a8503f"></i>לא הגיעו<b>6</b></div><div><i style="background:#cfcabd"></i>לא סומן<b>21</b></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide" id="optima" aria-label="כשאופטימה לא זמינה">
+      <div class="tour-inner">
+        <div class="tour-copy">
+          <p class="tour-kicker"><b>15</b> כשאופטימה לא זמינה</p>
+          <h2 class="tour-h" tabindex="-1">עובד גם כשאופטימה <span class="ital">לא.</span></h2>
+          <ul class="tour-list">
+            <li>אופטימה לא זמינה? המטופלים ממשיכים לקבוע</li>
+            <li>השעות מוצגות מעותק של היומן</li>
+            <li>הפגישה נשמרת, ונרשמת באופטימה ברגע שהיא חוזרת</li>
+            <li>פגישה שמחכה מסומנת ביומן ובהתראות, עד שנרשמה</li>
+          </ul>
+        </div>
+        <div class="tour-media">
+          <div class="film film-outage" data-film="outage" role="img" aria-label="היומן של אורלי: החיבור לאופטימה נופל, פגישה חדשה מחכה עם סימון, המטופל מקבל אישור כרגיל, אופטימה חוזרת והפגישה נרשמה">
+          <div class="film-frame">
+            <div class="fo-head"><b>יומן · שני 7.9</b><span class="fo-status"><span class="up">מחובר לאופטימה</span><span class="down">אין חיבור לאופטימה</span></span></div>
+            <div class="fo-note">פגישות אופטימה מוצגות מעותק מ־12:00</div>
+            <div class="fo-cal" aria-hidden="true">
+              <div class="t">09:00</div><div><span class="fo-ev">ניקוי · רונית לוי</span></div>
+              <div class="t">10:00</div><div><span class="fo-ev new"><span class="mark">⚠</span><span class="ok">✓</span>ייעוץ · טל שדה</span></div>
+              <div class="t">11:00</div><div><span class="fo-ev">הלבנה · מאיה רז</span></div>
+              <div class="t">12:00</div><div></div>
+              <div class="t">13:00</div><div><span class="fo-ev">ביקורת · דנה אורן</span></div>
+            </div>
+            <div class="fo-toast early" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>למטופל: הפגישה נקבעה! אישור נשלח לאימייל.</div>
+            <div class="fo-toast late" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>אופטימה חזרה. הפגישה נרשמה ביומן.</div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide" id="security" aria-label="אבטחה ופרטיות">
+      <div class="tour-inner tour-inner--secure">
+        <p class="tour-kicker"><b>16</b> אבטחה ופרטיות</p>
+        <h2 class="tour-h" tabindex="-1">המידע של המטופלים <span class="ital">שמור ומוגן.</span></h2>
+        <ul class="tour-secure">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg><b>מוצפן בדרך</b><span>כל התעבורה עוברת מוצפנת, ב-HTTPS</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>מוצפן באחסון</b><span>טפסים וחתימות מוצפנים ב‑AES‑256</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/><path d="M3 3l18 18"/></svg><b>בלי סיסמת אופטימה</b><span>אורלי לא שומרת פרטי כניסה לאופטימה</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg><b>כל מרפאה לעצמה</b><span>המידע מופרד, וההרשאות לפי תפקיד</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg><b>רואים מי צפה</b><span>כל צפייה והדפסה של טופס נרשמת</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><b>המידע שלכם</b><span>לא נמכר ולא משמש לפרסום</span></li>
+        </ul>
+        <p class="tour-note tour-secure-note">לפי תקנות הגנת הפרטיות (אבטחת מידע). השרתים ב-AWS בשטוקהולם, עם גיבויים סדירים. <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></p>
+      </div>
+    </div>
+
+    <div role="group" aria-roledescription="שקף" class="tour-slide tour-end" id="contact" aria-label="בואו נדבר">
+      <div class="tour-inner tour-inner--end">
+        <h2 class="tour-h" tabindex="-1">רוצים לראות את זה <span class="ital">על היומן שלכם?</span></h2>
+        <p class="tour-lead">נשמח להראות לכם הכול בשיחה קצרה. אפשר גם לנסות בעצמכם.</p>
+        <div class="tour-actions">
+          <a class="btn-dark lg tour-act" href="https://wa.me/972542275773?text=%D7%94%D7%99%D7%99%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A1%D7%99%D7%95%D7%A8%20%D7%A9%D7%9C%20%D7%90%D7%95%D7%A8%D7%9C%D7%99%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93" target="_blank" rel="noopener">
+            <svg class="tour-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <span>כתבו לנו בוואטסאפ</span>
+          </a>
+          <a class="btn-cream lg tour-act" data-start-cta href="https://booking.orliclinic.com/admin/signup">
+            <span>נסו בעצמכם</span>
+          </a>
+        </div>
+        <div class="tour-more">
+          <a class="tour-link" href="assets/tour/orli-tour.pdf" download="אורלי - סיור במוצר.pdf">הורידו את הסיור כ־PDF</a>
+          <button type="button" class="tour-link" data-tour-go="start">חזרה להתחלה</button>
+        </div>
+        <p class="tour-print-only">הסיור המלא, עם הסרטונים: <span dir="ltr">orliclinic.com/tour</span></p>
+      </div>
+    </div>
+  </main>
+
+  <nav class="tour-bar" aria-label="מעבר בין השקפים">
+    <div class="tour-progress" aria-hidden="true"><i data-tour-fill></i></div>
+    <button type="button" class="btn-cream tour-prev" data-tour-prev>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      <span>הקודם</span>
+    </button>
+    <span class="tour-count" data-tour-count aria-live="polite">1 מתוך 18</span>
+    <button type="button" class="btn-dark tour-next" data-tour-next>
+      <span data-tour-next-label>הבא</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+    </button>
+  </nav>
+
+  <!-- The topics: every slide, from the cover's "בחרו נושא" and the top
+       bar's "נושאים". A press goes to its slide and closes the sheet. -->
+  <dialog class="tour-sheet tour-topics" id="tourTopics" aria-labelledby="tourTopicsTitle">
+    <h2 id="tourTopicsTitle">נושאים</h2>
+    <div class="tour-toc tour-toc--sheet">
+          <button type="button" data-tour-go="booking"><b>01</b>קביעת פגישות מהאתר</button>
+          <button type="button" data-tour-go="calendar"><b>02</b>היומן</button>
+          <button type="button" data-tour-go="automations"><b>03</b>אוטומציות</button>
+          <button type="button" data-tour-go="texts"><b>04</b>ההודעות בטלפון</button>
+          <button type="button" data-tour-go="chat"><b>05</b>צ׳אט באתר</button>
+          <button type="button" data-tour-go="phone"><b>06</b>מענה טלפוני</button>
+          <button type="button" data-tour-go="bell"><b>07</b>התראות</button>
+          <button type="button" data-tour-go="inbox"><b>08</b>פניות ושיחות</button>
+          <button type="button" data-tour-go="patients"><b>09</b>מטופלים</button>
+          <button type="button" data-tour-go="send"><b>10</b>שליחה למטופל</button>
+          <button type="button" data-tour-go="forms"><b>11</b>יצירת טפסים</button>
+          <button type="button" data-tour-go="files"><b>12</b>הטפסים החתומים</button>
+          <button type="button" data-tour-go="look"><b>13</b>המראה שלכם</button>
+          <button type="button" data-tour-go="numbers"><b>14</b>נתונים</button>
+          <button type="button" data-tour-go="optima"><b>15</b>כשאופטימה לא זמינה</button>
+      <button type="button" data-tour-go="security"><b>16</b>אבטחה ופרטיות</button>
+        </div>
+    <button type="button" class="tour-link tour-sheet-close" data-topics-close>סגירה</button>
+  </dialog>
+
+  <!-- Share, where the phone's own share sheet is not offered (a computer):
+       the three ways people actually pass a link on. -->
+  <dialog class="tour-sheet" id="tourShare" aria-labelledby="tourShareTitle">
+    <h2 id="tourShareTitle">שלחו את הסיור</h2>
+    <p>הקישור נפתח בכל טלפון ומחשב.</p>
+    <div class="tour-sheet-actions">
+      <a class="btn-dark lg tour-act" data-share-wa href="https://wa.me/" target="_blank" rel="noopener">
+        <svg class="tour-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        <span>בוואטסאפ</span>
+      </a>
+      <a class="btn-cream lg tour-act" data-share-mail href="mailto:">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span>במייל</span>
+      </a>
+      <button type="button" class="btn-cream lg tour-act" data-share-copy>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span data-share-copy-label>העתקת הקישור</span>
+      </button>
+    </div>
+    <button type="button" class="tour-link tour-sheet-close" data-share-close>סגירה</button>
+  </dialog>
+
+  <!-- tour.js first: it settles which slide is on screen before the films
+       start watching for theirs. -->
+  <script src="tour.js?v=20261130k"></script>
+  <script src="script.js?v=20261130k"></script>
+  <script src="films.js?v=20261130k"></script>
+  <script src="hero-gradient.js?v=20261130k"></script>
+</body>
+</html>

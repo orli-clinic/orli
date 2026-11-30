@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ד"ר יואב שגיא · רפואת שיניים ושיקום הפה</title>
+<style>
+  @font-face { font-family: Heebo; src: url(/heebo-hebrew.woff2) format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; font-weight: 100 900; }
+  @font-face { font-family: Heebo; src: url(/heebo-latin.woff2) format('woff2'); font-weight: 100 900; }
+  :root { --ink: #1d2733; --muted: #5f6b78; --navy: #1f3a5c; --sand: #dcc7a3; --sand-soft: #efe5d3; --line: #e5e1da; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: Heebo, system-ui, sans-serif; color: var(--ink); background: #fcfbf9; overflow: hidden; }
+  header { padding: 26px 56px 0; background: #fcfbf9; }
+  .top { display: flex; align-items: center; gap: 18px; }
+  .mark { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--navy); display: grid; place-items: center; color: var(--navy); font: 300 30px/1 Heebo, sans-serif; letter-spacing: -1px; }
+  .name b { display: block; font-size: 26px; font-weight: 700; color: var(--navy); }
+  .name span { font-size: 15px; color: var(--muted); }
+  .contact { margin-inline-start: auto; text-align: left; font-size: 15px; color: var(--muted); }
+  .contact b { display: block; font-size: 20px; color: var(--navy); direction: ltr; }
+  nav { display: flex; margin-top: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  nav a { padding: 15px 22px; font-size: 16px; color: var(--ink); text-decoration: none; border-inline-start: 1px solid var(--line); }
+  nav a:first-child { border-inline-start: 0; padding-inline-start: 0; }
+  nav a.on { color: var(--navy); font-weight: 600; }
+  main { position: relative; height: calc(100% - 172px); }
+  .square-a { position: absolute; left: 0; top: 0; width: 96px; height: 110px; background: var(--sand); }
+  .copy { position: absolute; right: 56px; top: 92px; width: 520px; }
+  .copy small { font-size: 18px; font-weight: 600; color: var(--navy); }
+  h1 { font-size: 64px; line-height: 1.08; font-weight: 200; margin: 18px 0 20px; color: var(--ink); letter-spacing: -1px; }
+  .copy p { font-size: 19px; line-height: 1.65; color: var(--muted); margin: 0 0 26px; max-width: 470px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags span { font-size: 15px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); }
+  .photo { position: absolute; left: 150px; top: 54px; width: 500px; height: 420px; }
+  .photo::before { content: ""; position: absolute; left: -28px; bottom: -28px; width: 200px; height: 200px; background: var(--sand-soft); }
+  .photo::after { content: ""; position: absolute; right: -22px; top: -22px; width: 120px; height: 150px; background: var(--navy); opacity: .9; }
+  .photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; box-shadow: 0 20px 40px rgba(29,39,51,.14); }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="mark" aria-hidden="true">יש</div>
+    <div class="name"><b>ד"ר יואב שגיא</b><span>רפואת שיניים ושיקום הפה</span></div>
+    <div class="contact">לתיאום ושאלות<b>03-123-4567</b></div>
+  </div>
+  <nav><a class="on" href="#">ראשי</a><a href="#">טיפולי שיניים</a><a href="#">אסתטיקה</a><a href="#">מידע למטופל</a><a href="#">הצוות</a><a href="#">המלצות</a><a href="#">צור קשר</a></nav>
+</header>
+<main>
+  <div class="square-a" aria-hidden="true"></div>
+  <section class="copy">
+    <small>ד"ר יואב שגיא והצוות</small>
+    <h1>רפואת שיניים<br>ביחס אישי</h1>
+    <p>טיפולי שיניים, אסתטיקה ושיקום הפה, בקפידה ובסבלנות. מבדיקה שגרתית ועד תוכנית טיפול מלאה, לכל המשפחה.</p>
+    <div class="tags"><span>ניקוי אבנית</span><span>סתימות</span><span>הלבנת שיניים</span><span>ייעוץ ראשוני</span></div>
+  </section>
+  <div class="photo"><img src="/clinic.jpg" alt="חדר טיפולים במרפאה"></div>
+</main>
+<script src="/embed.js" data-clinic-id="smiley"></script>
+</body>
+</html>

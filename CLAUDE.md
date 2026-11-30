@@ -91,6 +91,33 @@ Seven pages, all sharing the same header/footer shell and `styles.css`:
   any path that matches no file. It renders at whatever path was typed, so every
   URL in it is root-absolute; a relative `styles.css` would resolve against a
   directory that doesn't exist. Linked from nowhere, `noindex`.
+- **`tour.html`** (`/tour`): not one of the seven either. It's a product tour Ron sends
+  by hand to clinics, for the doctor and the secretary to look at together. **Unlisted:**
+  `noindex`, and kept out of the nav, the footer, `sitemap.xml`, the llms files and any
+  JSON-LD. Keep it that way.
+  - It shows eighteen slides, one at a time, between a top bar (topics, share, PDF, the
+    accessibility button moved up there) and a bottom bar (big Back and Next, "3 מתוך 18").
+    `tour.js` and `tour.css` drive them.
+  - The order is Ron's: booking from the site, the calendar, automations, then the rest.
+  - It's written for older readers: large type, no slide advances by itself.
+  - Most slides are real recordings of the product on a demo clinic
+    (`assets/tour/clips/*.mp4`, a `.jpg` poster each). Only the slide on screen loads and
+    plays its clip; motion off shows the poster and a play button. The booking slide shows
+    the site recording on a computer and the phone one on a phone. On paper each clip is
+    3–4 of its scenes (`assets/tour/clips/scenes/`). `tools/record-tour-clips.js` says
+    how they were made (demo stack, fakes only, the 30 fps re-encode); the booking clip's
+    made-up clinic site is `tools/tour-demo-site`.
+  - The texts, phone, numbers and outage slides are films copied as-is from
+    `features.html`. When a film changes there, copy it here too.
+  - The calendar slide has the admin's phone view beside its recording
+    (`assets/tour/clips/phone-calendar.jpg`, a 390x740 screenshot of the demo clinic).
+  - The security slide states only what `privacy.html`'s security section states. Change
+    both together.
+  - Share opens the phone's own share sheet, or a WhatsApp / email / copy sheet on a
+    computer.
+  - The PDF (`assets/tour/orli-tour.pdf`) is printed from the page by
+    `tools/gen-tour-pdf.sh`, with the local server running. Rerun it whenever the
+    tour's copy or a film changes.
 
 All seven pages are footer-linked to each other. Primary nav: `ראשי` (index.html),
 `היכולות` (features.html), `מסך הניהול` (panel.html), `מחירים` (pricing.html) and
@@ -213,7 +240,7 @@ drives `widget.js` through a controller handle):
 - Scripts wrap themselves in an IIFE (`(function () { 'use strict'; ... })()`) rather
   than using ES modules.
 - Every cache-busting query string (`styles.css?v=…`, `script.js?v=…`, the wordmark)
-  carries the **same** token on every page (`?v=20261117a` today). Bump them all
+  carries the **same** token on every page (`?v=20261130k` today). Bump them all
   together with one search-and-replace when any asset changes; a per-file counter
   drifted across pages and left stale copies in caches. The token is load-bearing:
   `_headers` caches every `.css` and `.js` for a year as `immutable`, so a CSS or

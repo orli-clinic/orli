@@ -1,0 +1,438 @@
+/* ============================================================
+   tour.html: the product tour. One slide on screen at a time between a
+   top bar (the logo, share, PDF, the accessibility button) and a bottom
+   bar (Back, "3 מתוך 9", Next); tour.js moves between them.
+
+   Written for readers who are not at home with technology: large type,
+   body text in full ink rather than the soft grey, buttons at least 52px
+   tall, nothing that moves on by itself. Flat like the rest of the site
+   (DESIGN.md): hairlines, no shadows.
+
+   Without JS the slides stand one under the other as a plain page. In
+   print (tools/gen-tour-pdf.sh) every slide is one A4 landscape page.
+   ============================================================ */
+
+.tour-page { background: var(--cream); }
+.tour-page :where(.tour-top, .tour-bar, .tour-go, .tour-act, .tour-sheet) svg {
+  width: 20px; height: 20px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.tour-page svg.tour-wa { stroke: none; }
+
+/* ---------- the deck: three rows, one screen ---------- */
+/* Nothing scrolls the page itself, so no gutter is kept for a scrollbar
+   (styles.css reserves one on every other page). */
+html.tour { scrollbar-gutter: auto; }
+html.js.tour:not(.tour-print) { overflow: hidden; }
+html.js body.tour-page {
+  height: 100vh; height: 100dvh; overflow: hidden;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.tour-deck { position: relative; min-height: 0; }
+.js .tour-slide { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; }
+.js .tour-slide:not(.is-current) { display: none; }
+.tour-slide.is-in-next { animation: tour-in-next .45s cubic-bezier(.2, .7, .2, 1) both; }
+.tour-slide.is-in-back { animation: tour-in-back .45s cubic-bezier(.2, .7, .2, 1) both; }
+/* Right to left: the next slide arrives from the left. */
+@keyframes tour-in-next { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes tour-in-back { from { opacity: 0; transform: translateX(28px); } }
+@media (prefers-reduced-motion: reduce) { .tour-slide { animation: none !important; } }
+html.a11y-still .tour-slide { animation: none !important; }
+
+/* ---------- top bar ---------- */
+.tour-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left));
+  /* Room at the end for the accessibility button, moved up here. */
+  padding-inline-end: 80px;
+  background: var(--cream); border-bottom: 1px solid var(--line);
+}
+.tour-brand img { display: block; width: auto; height: 32px; }
+.tour-tools { display: flex; gap: 8px; }
+.tour-tool {
+  display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  font: inherit; font-size: 1rem; font-weight: 600; color: var(--ink); cursor: pointer;
+}
+.tour-tool:hover { border-color: color-mix(in srgb, var(--teal-deep) 40%, var(--line)); }
+.tour-tool svg { width: 18px; height: 18px; }
+/* The accessibility button (a11y.js) holds the top bar's end corner here,
+   because the bottom one is the Next button's; its panel opens under it. */
+.tour-page .a11y-fab { inset-block-end: auto; inset-block-start: 8px; }
+.tour-page .a11y-panel { inset-block-end: auto; inset-block-start: 66px; }
+
+/* ---------- a slide ---------- */
+.tour-inner {
+  height: 100%; max-width: 1320px; margin: 0 auto;
+  padding: 32px max(40px, env(safe-area-inset-right)) 32px max(40px, env(safe-area-inset-left));
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+  gap: 56px; align-items: center;
+}
+.tour-copy { min-width: 0; }
+.tour-kicker {
+  margin: 0 0 14px; font-size: 1rem; font-weight: 700; color: var(--teal-deep);
+}
+.tour-kicker b { font-variant-numeric: tabular-nums; margin-inline-end: 4px; color: var(--teal); }
+.tour-h {
+  margin: 0 0 22px; font-weight: 500; line-height: 1.12; letter-spacing: -.015em;
+  font-size: clamp(2.2rem, 3.4vw, 3.1rem); color: var(--ink); text-wrap: balance;
+}
+.tour-h:focus { outline: none; }
+.tour-h .ital { color: var(--teal); }
+.tour-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.tour-list li {
+  position: relative; padding-inline-start: 34px;
+  font-size: 1.24rem; line-height: 1.45; color: var(--ink); text-wrap: pretty;
+}
+.tour-list li::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: .2em;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: color-mix(in srgb, var(--teal) 14%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a5d5a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.tour-note { margin: 18px 0 0; font-size: 1rem; color: var(--ink-soft); }
+.tour-lead { font-size: 1.3rem; line-height: 1.5; color: var(--ink); max-width: 34em; margin: 0 0 28px; }
+
+/* The film: centred in the room it has. tour.js scales it down (zoom)
+   when that room is shorter than the film. */
+.tour-media { align-self: stretch; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.tour-media > * { width: 100%; max-width: 640px; flex: none; }
+.tour-media .film, .tour-media .bridge-movie { margin-inline: auto; }
+/* The admin demo (panel.html's staff alerts row), without its row. */
+.tour-prows { padding: 0; overflow: visible; }
+.tour-prow { display: block; padding: 0; }
+.tour-prow .prow-frame .orli-panel { zoom: 1; max-width: none; }
+
+/* ---------- the clips: real recordings of the product (tour.js) ----------
+   A computer recording sits in a plain window frame, a phone one in a
+   phone. tour.js sets each clip's width so the whole frame fits the room
+   the slide has. Under it: play/pause, the progress line, full screen. */
+.tour-inner--clip { max-width: 1480px; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 40px; }
+.tour-inner--clip .tour-h { font-size: clamp(1.9rem, 2.5vw, 2.6rem); margin-bottom: 18px; }
+.tour-inner--clip .tour-list { gap: 10px; }
+.tour-inner--clip .tour-list li { font-size: 1.12rem; }
+.tour-media > .tour-clip { max-width: none; }
+.tour-clip { margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.tour-clip--narrow { display: none; }
+.tour-clip-frame { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.tour-clip-bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: var(--cream-2); border-bottom: 1px solid var(--line); direction: ltr; }
+.tour-clip-bar span { flex: none; width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--ink-soft) 28%, transparent); }
+.tour-clip-bar b { flex: 1; min-width: 0; margin-inline-end: 42px; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; font-size: .8rem; font-weight: 600; color: var(--ink-soft); direction: rtl; }
+.tour-clip-screen { position: relative; background: var(--cream-2); }
+.tour-clip video { display: block; width: 100%; aspect-ratio: 1280 / 800; background: var(--cream-2); cursor: pointer; }
+.tour-clip--phone video { aspect-ratio: 600 / 1298; }
+.tour-clip--phone .tour-clip-frame { padding: 7px; border: 0; border-radius: 40px; background: #1b2523; }
+.tour-clip--phone .tour-clip-screen { overflow: hidden; border-radius: 33px; }
+.tour-clip svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.tour-clip-big {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+  display: grid; place-items: center; width: 78px; height: 78px; padding: 0 0 0 4px;
+  border: 0; border-radius: 50%; background: color-mix(in srgb, #1b2523 80%, transparent); color: #fff; cursor: pointer;
+  transition: opacity .25s ease;
+}
+.tour-clip-big svg { width: 34px; height: 34px; }
+.tour-clip.is-playing .tour-clip-big { opacity: 0; pointer-events: none; }
+.tour-clip-controls { display: flex; align-items: center; gap: 10px; }
+.tour-clip-btn {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.tour-clip-btn:hover { border-color: color-mix(in srgb, var(--teal-deep) 40%, var(--line)); }
+.tour-clip-btn svg[class] { display: none; }
+.tour-clip:not(.is-playing) .tc-ic-play, .tour-clip.is-playing .tc-ic-pause { display: block; }
+.tour-clip [data-clip-full] svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tour-clip-track { position: relative; flex: 1; height: 30px; cursor: pointer; }
+.tour-clip-track::before, .tour-clip-track i { content: ""; position: absolute; inset-inline: 0; top: 13px; height: 4px; border-radius: 2px; }
+.tour-clip-track::before { background: var(--line); }
+.tour-clip-track i { background: var(--teal); transform: scaleX(0); transform-origin: 100% 50%; }
+html:not(.js) .tour-clip-big, html:not(.js) .tour-clip-controls { display: none; }
+/* The same screen on a phone, standing over the recording's corner (the
+   calendar slide): the system is online, on a computer and on a phone. */
+.tour-clip--with-phone { --peek: clamp(120px, 11vw, 176px); position: relative; padding-left: calc(var(--peek) - 48px); }
+.tour-clip-peek { position: absolute; left: 0; bottom: 92px; width: var(--peek); padding: 6px; border-radius: 18px; background: #1b2523; }
+.tour-clip-peek img { display: block; width: 100%; height: auto; border-radius: 13px; }
+
+/* On paper (print block below): a few scenes of the recording instead. */
+.tour-clip-scenes { display: none; }
+
+/* ---------- the texts film (slide "texts", tour.js) ----------
+   The patient's phone: the clinic's texts arrive one by one, the first
+   one's link opens the form, which is filled in and signed. The phone
+   takes the room the slide has (tour.js sets its height) rather than
+   being scaled down, so the texts stay readable on a phone; the thread
+   and the form scroll inside it, as on a real one. */
+.film-sms { height: 600px; min-height: 0; }
+.film-sms .film-frame { height: 100%; min-height: 0; max-width: 330px; margin-inline: auto; border-radius: 34px; }
+.fsm-head { display: flex; align-items: center; gap: 10px; padding: 18px 18px 12px; background: var(--cream-2); border-bottom: 1px solid var(--line); }
+.fsm-avatar { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; }
+.fsm-head b { display: block; font-size: 1rem; }
+.fsm-head small { display: block; font-size: .74rem; color: var(--ink-soft); }
+.fsm-body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 6px 14px 18px; }
+.fsm-when { margin: 12px 0 2px; text-align: center; font-size: .74rem; font-weight: 600; color: var(--ink-soft); }
+.fsm-msg {
+  align-self: flex-start; max-width: 90%; margin: 0; padding: 9px 13px;
+  border-radius: 18px; border-start-start-radius: 5px; background: var(--cream-2);
+  font-size: .92rem; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere;
+}
+.fsm-link {
+  position: relative; display: inline-block; max-width: 100%; border-radius: 6px;
+  direction: ltr; unicode-bidi: isolate; color: #1d5fbf; text-decoration: underline; text-underline-offset: 2px;
+}
+.js .film-sms:not(.is-done) [data-sms-step]:not(.is-in) { display: none; }
+.film-sms:not(.is-done) [data-sms-step].is-in { animation: fsm-in .45s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes fsm-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* The form the first link opens: the widget's health statement page. */
+.fsm-form {
+  position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column;
+  background: var(--surface); transform: translateY(102%); transition: transform .55s cubic-bezier(.2, .7, .2, 1);
+}
+.film-sms.is-form .fsm-form { transform: none; }
+.fsm-form-bar { padding: 16px 16px 10px; background: var(--cream-2); border-bottom: 1px solid var(--line); text-align: center; font-size: .74rem; color: var(--ink-soft); direction: ltr; }
+.fsm-form-page { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 22px; }
+.fsm-form-title { font-size: 1.15rem; }
+.fsm-form-visit { margin-top: -8px; font-size: .78rem; color: var(--ink-soft); }
+.fsm-form-hello { margin: 0; font-size: .92rem; font-weight: 600; }
+.fsm-q { display: grid; gap: 8px; font-size: .88rem; line-height: 1.4; }
+.fsm-yn { display: flex; gap: 8px; }
+.fsm-yn i {
+  position: relative; flex: 1; padding: 7px 0; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--cream); font-style: normal; font-weight: 600; text-align: center;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.fsm-q.is-answered .is-no { background: var(--teal-deep); border-color: var(--teal-deep); color: #fff; }
+.fsm-sign { display: grid; gap: 6px; font-size: .88rem; font-weight: 600; }
+.fsm-sign-box { position: relative; display: grid; place-items: center; height: 84px; border: 1px dashed color-mix(in srgb, var(--ink-soft) 55%, transparent); border-radius: 10px; }
+.fsm-sign-box small { font-size: .74rem; font-weight: 400; color: var(--ink-soft); transition: opacity .3s ease; }
+.fsm-sign-box svg { position: absolute; inset: 10px 16px; width: calc(100% - 32px); height: calc(100% - 20px); fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.fsm-sign-box path { stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 1.3s ease; }
+.film-sms.is-signed .fsm-sign-box path { stroke-dashoffset: 0; }
+.film-sms.is-signed .fsm-sign-box small { opacity: 0; }
+.fsm-submit { position: relative; display: block; padding: 11px; border-radius: 12px; background: var(--teal-deep); color: #fff; font-size: .92rem; font-weight: 700; text-align: center; }
+.fsm-sent {
+  position: absolute; inset: 43px 0 0; display: grid; place-content: center; gap: 6px; padding: 24px;
+  background: var(--surface); text-align: center; opacity: 0; transition: opacity .35s ease;
+}
+.fsm-sent b { font-size: 1rem; }
+.fsm-sent small { font-size: .84rem; color: var(--ink-soft); }
+.film-sms.is-sent .fsm-sent { opacity: 1; }
+
+/* ---------- the cover ---------- */
+.tour-cover { isolation: isolate; }
+.tour-hero { position: absolute; inset: 0; z-index: -1; min-height: 0; padding: 0; display: block; }
+.tour-hero::before { display: none; }
+.tour-hero .hero-veil { background: linear-gradient(to bottom, color-mix(in srgb, var(--cream) 70%, transparent), color-mix(in srgb, var(--cream) 92%, transparent) 60%, var(--cream)); }
+/* Centred, and as tall as its content when that is more than the screen:
+   a short screen scrolls rather than losing the headline off the top. */
+.tour-inner--cover { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0; max-width: 1120px; height: auto; min-height: 100%; padding-block: 22px; }
+.tour-inner--cover .tour-kicker { margin-bottom: 10px; }
+.tour-h--cover { margin-bottom: 14px; font-size: clamp(2.2rem, 3.6vw, 3.3rem); }
+.tour-inner--cover .tour-lead { max-width: 40em; margin: 0 auto 22px; font-size: 1.2rem; text-wrap: balance; }
+.tour-cover-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.tour-go { gap: 10px; padding: 12px 26px; font-size: 1.06rem; }
+.tour-cover-print-note { display: none; }
+.tour-toc-h { margin: 28px 0 12px; font-size: 1rem; font-weight: 600; color: var(--ink-soft); }
+.tour-toc button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  font: inherit; font-size: 1.02rem; font-weight: 600; color: var(--ink); cursor: pointer;
+}
+.tour-toc button:hover { border-color: color-mix(in srgb, var(--teal-deep) 40%, var(--line)); }
+.tour-toc b { font-variant-numeric: tabular-nums; color: var(--teal); }
+.tour-cover .tour-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 820px; }
+
+/* ---------- the topics sheet (the top bar's "נושאים") ---------- */
+.tour-sheet.tour-topics { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 20px); padding: 16px 16px 8px; text-align: start; }
+.tour-topics h2 { margin: 0 0 10px; font-size: 1.25rem; text-align: center; }
+.tour-topics .tour-toc { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tour-topics .tour-toc button { display: flex; gap: 8px; min-height: 38px; padding: 0 12px; border-radius: 10px; background: var(--cream); font-size: .95rem; text-align: start; }
+.tour-topics .tour-sheet-close { margin-top: 4px; padding-block: 6px; }
+.tour-topics .tour-toc button:hover { background: var(--surface); }
+
+/* ---------- security and privacy ---------- */
+/* Six plain statements, each one privacy.html makes. */
+.tour-inner--secure { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0; max-width: 1120px; height: auto; min-height: 100%; padding-block: 16px; }
+.tour-inner--secure .tour-h { margin-bottom: 16px; }
+.tour-inner--secure .tour-note { margin-top: 12px; }
+.tour-secure { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%; margin: 0; padding: 0; text-align: center; }
+.tour-secure li { padding: 14px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.tour-secure svg { display: block; margin-inline: auto; width: 28px; height: 28px; fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tour-secure b { display: block; margin: 8px 0 2px; font-size: 1.2rem; color: var(--ink); }
+.tour-secure span { display: block; font-size: 1.04rem; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+.tour-secure-note a { color: var(--teal-deep); font-weight: 600; }
+
+/* ---------- the last slide ---------- */
+.tour-inner--end { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0; max-width: 640px; }
+.tour-actions { display: grid; gap: 12px; width: min(440px, 100%); }
+.tour-act { width: 100%; min-height: 58px; gap: 10px; font-size: 1.15rem; }
+.tour-act.btn-cream { background: var(--surface); border: 1px solid var(--line); }
+.tour-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin-top: 22px; }
+.tour-link {
+  padding: 8px 2px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 1.05rem; font-weight: 600; color: var(--teal-deep);
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--teal-deep) 35%, transparent); text-underline-offset: 5px;
+}
+.tour-link:hover { text-decoration-color: var(--teal-deep); }
+.tour-print-only, .tour-cover-logo { display: none; }
+
+/* ---------- bottom bar ---------- */
+.tour-bar {
+  position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+  padding: 12px max(20px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  background: var(--cream); border-top: 1px solid var(--line);
+}
+.tour-progress { position: absolute; inset-inline: 0; top: -2px; height: 3px; }
+.tour-progress i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .35s cubic-bezier(.2, .7, .2, 1); }
+.tour-prev, .tour-next { min-height: 54px; padding: 0 24px; gap: 8px; font-size: 1.12rem; }
+.tour-prev { justify-self: start; background: var(--surface); border: 1px solid var(--line); }
+.tour-prev:disabled { visibility: hidden; }
+.tour-next { justify-self: end; min-width: 150px; }
+.tour-count { font-size: 1.05rem; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+html:not(.js) .tour-bar { display: none; }
+
+/* ---------- the share sheet (a computer; phones get their own) ---------- */
+.tour-sheet {
+  width: min(420px, calc(100vw - 32px)); padding: 26px 24px 16px;
+  border: 1px solid var(--line); border-radius: 20px;
+  background: var(--surface); color: var(--ink); text-align: center;
+}
+.tour-sheet::backdrop { background: rgba(20, 40, 36, .38); }
+.tour-sheet h2 { margin: 0 0 6px; font-size: 1.6rem; font-weight: 600; }
+.tour-sheet p { margin: 0 0 20px; font-size: 1.05rem; color: var(--ink-soft); }
+.tour-sheet-actions { display: grid; gap: 10px; }
+.tour-sheet-close { display: block; margin: 12px auto 0; }
+
+/* ---------- phones ---------- */
+@media (max-width: 920px) {
+  .tour-top { padding-block: 8px; padding-inline-start: max(14px, env(safe-area-inset-right)); padding-inline-end: 66px; }
+  .tour-brand img { height: 26px; }
+  .tour-tools { gap: 6px; }
+  .tour-tool { height: 42px; padding: 0 12px; font-size: .95rem; }
+  /* Three tools, the logo and the accessibility button share a phone's
+     width: the tools show their icons, their names stay for screen readers. */
+  .tour-tool { width: 46px; padding: 0; justify-content: center; }
+  .tour-tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tour-page .a11y-fab { inset-block-start: 7px; }
+  .tour-page .a11y-panel { inset-block-start: 60px; }
+
+  .tour-inner {
+    display: flex; flex-direction: column; align-items: stretch; gap: 14px;
+    padding: 18px max(18px, env(safe-area-inset-right)) 14px max(18px, env(safe-area-inset-left));
+  }
+  .tour-copy { flex: none; }
+  .tour-media { flex: 1 1 auto; }
+  .tour-kicker { margin-bottom: 8px; font-size: .95rem; }
+  .tour-h { margin-bottom: 14px; font-size: 1.85rem; }
+  .tour-list { gap: 8px; }
+  .tour-list li { padding-inline-start: 30px; font-size: 1.08rem; line-height: 1.4; }
+  .tour-list li::before { width: 20px; height: 20px; top: .1em; background-size: 12px; }
+  .tour-note { margin-top: 10px; font-size: .92rem; }
+  .tour-lead { font-size: 1.1rem; margin-bottom: 20px; }
+
+  .tour-inner--cover, .tour-inner--end { justify-content: center; align-items: center; gap: 0; }
+  .tour-inner--secure { justify-content: flex-start; align-items: stretch; gap: 0; }
+  .tour-secure { grid-template-columns: 1fr; gap: 8px; }
+  .tour-secure li { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; padding: 12px 14px; border-radius: 12px; text-align: start; }
+  .tour-secure svg { grid-row: 1 / span 2; align-self: center; width: 24px; height: 24px; }
+  .tour-secure b { margin: 0; font-size: 1.05rem; }
+  .tour-secure span { font-size: .95rem; }
+  .tour-h--cover { font-size: 2.15rem; }
+  .tour-inner--cover .tour-lead { font-size: 1.1rem; margin-bottom: 18px; }
+  .tour-go { padding: 12px 24px; font-size: 1.02rem; }
+  .tour-toc button { justify-content: flex-start; min-height: 46px; padding: 0 12px; border-radius: 12px; font-size: .95rem; text-align: start; }
+
+  /* A recording: the title, then the clip, then the points under it. */
+  .tour-slide--clip .tour-copy { display: contents; }
+  .tour-slide--clip .tour-kicker { order: 1; }
+  .tour-slide--clip .tour-h { order: 2; margin-bottom: 4px; }
+  .tour-slide--clip .tour-media { order: 3; flex: none; }
+  .tour-slide--clip .tour-list { order: 4; margin-top: 6px; }
+  .tour-slide--clip .tour-note { order: 5; }
+  .tour-clip--wide { display: none; }
+  .tour-clip--narrow { display: flex; }
+  .tour-clip--with-phone { --peek: 96px; padding-left: 40px; }
+  .tour-clip-peek { padding: 4px; border-radius: 13px; bottom: 70px; }
+  .tour-clip-peek img { border-radius: 9px; }
+  .tour-clip-btn { width: 44px; height: 44px; }
+  .tour-clip-bar { height: 24px; }
+  .tour-clip-bar span { width: 8px; height: 8px; }
+  .tour-clip-bar b { font-size: .72rem; }
+  .tour-clip-big { width: 64px; height: 64px; }
+
+  /* Fingers need more than the compact computer size. */
+  .tour-topics .tour-toc button { min-height: 44px; }
+  .tour-bar { padding-top: 10px; gap: 8px; }
+  .tour-prev, .tour-next { min-height: 52px; padding: 0 16px; font-size: 1.08rem; }
+  .tour-next { min-width: 124px; }
+  .tour-count { font-size: .98rem; }
+}
+/* A short phone: the fourth bullet steps aside so the film keeps its room
+   (the PDF and a taller screen have all four). */
+@media (max-width: 920px) and (max-height: 700px) {
+  .tour-list li:nth-child(n+4) { display: none; }
+  .tour-h { font-size: 1.65rem; }
+}
+
+/* ---------- print: tools/gen-tour-pdf.sh ---------- */
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html.js body.tour-page { display: block; height: auto; overflow: visible; }
+  .tour-top, .tour-bar, .tour-sheet, .fp-listen, .tour-go, .tour-cover-actions, .tour-more, .tour-note--call { display: none !important; }
+  .tour-slide, .js .tour-slide, .js .tour-slide:not(.is-current) {
+    display: block !important; position: relative; inset: auto; overflow: hidden;
+    width: 297mm; height: 210mm; break-after: page; animation: none !important;
+  }
+  .tour-slide:last-child { break-after: auto; }
+  /* The computer layout on every page, whatever width the printer reports
+     (headless Chrome answers media queries at its 800px window). */
+  .tour-inner {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+    align-items: center; gap: 12mm; padding: 16mm 18mm 18mm;
+  }
+  .tour-inner--cover, .tour-inner--end, .tour-inner--secure { display: flex; flex-direction: column; justify-content: center; }
+  .tour-inner--secure { height: 100%; align-items: center; }
+  .tour-secure { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tour-secure li { display: block; text-align: center; }
+  .tour-inner--cover { height: 100%; align-items: center; text-align: center; }
+  .tour-inner--cover .tour-lead { max-width: 34em; margin-inline: auto; }
+  .tour-kicker { font-size: 1rem; margin-bottom: 12px; }
+  .tour-h { font-size: 2.5rem; margin-bottom: 20px; }
+  .tour-h--cover { font-size: 3.6rem; }
+  .tour-list { gap: 12px; }
+  .tour-list li { padding-inline-start: 34px; font-size: 1.2rem; }
+  .tour-list li:nth-child(n+4) { display: list-item; }
+  .tour-lead { font-size: 1.3rem; }
+  .tour-media > * { width: 100%; max-width: 640px; }
+  /* A recording prints as a few of its scenes, in order (right to left):
+     the first large, the rest in a row under it; a phone's four side by
+     side. The computer recording on the booking page. */
+  .tour-slide--clip .tour-inner { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); }
+  .tour-slide--clip .tour-copy { display: block; }
+  .tour-slide--clip .tour-h { margin-bottom: 20px; }
+  .tour-slide--clip .tour-list { margin-top: 0; }
+  .tour-clip-frame, .tour-clip-controls, .tour-clip-big { display: none !important; }
+  .tour-clip { width: 100% !important; max-width: none; }
+  .tour-clip--wide { display: flex !important; }
+  .tour-clip--narrow { display: none !important; }
+  .tour-clip--with-phone { --peek: 30mm; padding-left: 22mm; }
+  .tour-clip-peek { padding: 1.2mm; border-radius: 3.5mm; bottom: -1mm; }
+  .tour-clip-peek img { border-radius: 2.5mm; }
+  .tour-clip-scenes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3mm; }
+  .tour-clip-scenes img { display: block; width: 100%; grid-column: span 2; border: 1px solid var(--line); border-radius: 2.5mm; }
+  .tour-clip-scenes img:first-child { grid-column: 1 / -1; }
+  .tour-clip-scenes img:nth-child(2):nth-last-child(2), .tour-clip-scenes img:nth-child(3):last-child { grid-column: span 3; }
+  .tour-clip--phone .tour-clip-scenes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tour-clip--phone .tour-clip-scenes img, .tour-clip--phone .tour-clip-scenes img:first-child { grid-column: auto; border: 1.6mm solid #1b2523; border-radius: 5mm; }
+  .tour-hero { display: none; }
+  /* The whole thread on paper, not the bottom of a scrolled one. */
+  .film-sms { height: auto; }
+  .fsm-body { overflow: visible; padding-bottom: 12px; }
+  .fsm-msg { font-size: .84rem; }
+  .fsm-when { margin-top: 8px; }
+  .tour-cover-logo { display: block; width: auto; height: 64px; margin: 0 auto 28px; }
+  .tour-slide::after {
+    content: "orliclinic.com"; position: absolute; bottom: 8mm; inset-inline-start: 18mm;
+    font-size: 10pt; font-weight: 600; color: var(--ink-soft);
+  }
+  .tour-print-only { display: block; margin-top: 18px; font-size: 1.1rem; color: var(--ink-soft); }
+}
