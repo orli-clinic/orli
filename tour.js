@@ -272,11 +272,15 @@
     if (clip) { sizeClip(clip, box); return; }
     var film = box.firstElementChild;
     film.style.zoom = '';
+    box.style.minHeight = '';
     var room = box.clientHeight, wide = box.clientWidth;
+    // A film that cannot shrink into the room claims its height, so the
+    // slide scrolls; centred in too small a box it spilled up over the text.
+    function claim(px) { if (px > room + 1) box.style.minHeight = Math.ceil(px) + 'px'; }
     // The patient's phone takes the room as it is: taller or shorter, its
     // texts keep their size.
     if (film.hasAttribute('data-fill')) {
-      if (room) film.style.height = Math.round(Math.max(360, Math.min(620, room))) + 'px';
+      if (room) { var tall = Math.round(Math.max(window.innerWidth <= 920 ? 250 : 360, Math.min(620, room))); film.style.height = tall + 'px'; claim(tall); }
       return;
     }
     var h = film.offsetHeight, w = film.offsetWidth;
@@ -284,8 +288,9 @@
     // A computer screen with room to spare shows the film a little larger;
     // a phone only ever shrinks it.
     var most = window.innerWidth > 920 ? 1.2 : 1;
-    var z = Math.min(most, room / h, wide / w);
-    if (Math.abs(z - 1) > 0.001) film.style.zoom = Math.max(0.5, z).toFixed(3);
+    var z = Math.max(0.5, Math.min(most, room / h, wide / w));
+    if (Math.abs(z - 1) > 0.001) film.style.zoom = z.toFixed(3);
+    claim(h * z);
   }
   var fitQueued = false;
   function queueFit() {
