@@ -29,6 +29,15 @@ html.js body.tour-page {
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
 }
 .tour-deck { position: relative; min-height: 0; }
+/* More of the slide below: a soft fade over its last strip, above the
+   bottom bar, gone once the reader reaches the end (tour.js: has-more). */
+.tour-deck::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: 0; z-index: 5; height: 64px; pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--cream) 0%, transparent), var(--cream) 88%);
+  opacity: 0; transition: opacity .25s ease;
+}
+.tour-deck.has-more::after { opacity: 1; }
+@media print { .tour-deck::after { display: none; } }
 .js .tour-slide { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; }
 .js .tour-slide:not(.is-current) { display: none; }
 .tour-slide.is-in-next { animation: tour-in-next .45s cubic-bezier(.2, .7, .2, 1) both; }
@@ -120,8 +129,9 @@ html.a11y-still .tour-slide { animation: none !important; }
 .tour-clip-screen { position: relative; background: var(--cream-2); }
 .tour-clip video { display: block; width: 100%; aspect-ratio: 1280 / 800; background: var(--cream-2); cursor: pointer; }
 .tour-clip--phone video { aspect-ratio: 600 / 1298; }
-.tour-clip--phone .tour-clip-frame { padding: 7px; border: 0; border-radius: 40px; background: #1b2523; }
-.tour-clip--phone .tour-clip-screen { overflow: hidden; border-radius: 33px; }
+/* A phone's corners, kept small: rounder ones cut into the recording. */
+.tour-clip--phone .tour-clip-frame { padding: 5px; border: 0; border-radius: 20px; background: #1b2523; }
+.tour-clip--phone .tour-clip-screen { overflow: hidden; border-radius: 15px; }
 .tour-clip svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
 .tour-clip-big {
   position: absolute; top: 50%; left: 50%; translate: -50% -50%;
@@ -248,6 +258,20 @@ html:not(.js) .tour-clip-big, html:not(.js) .tour-clip-controls { display: none;
 .tour-topics .tour-sheet-close { margin-top: 4px; padding-block: 6px; }
 .tour-topics .tour-toc button:hover { background: var(--surface); }
 
+/* ---------- the sample call (slide 06) ---------- */
+/* A play button and the words of the call, plainly. */
+.tour-call { width: 100%; max-width: 560px; text-align: start; }
+.tour-call-play { gap: 10px; padding: 12px 22px; font-size: 1.05rem; }
+.tour-call-play svg { width: 18px; height: 18px; }
+.tour-call-play small { font-size: .9rem; font-weight: 400; opacity: .75; font-variant-numeric: tabular-nums; }
+.tour-call .tc-ic-pause, .tour-call.is-playing .tc-ic-play { display: none; }
+.tour-call.is-playing .tc-ic-pause { display: block; }
+.tour-call-script { list-style: none; display: grid; gap: 8px; margin: 18px 0 0; padding: 0; }
+.tour-call-script li { font-size: 1rem; line-height: 1.5; color: var(--ink); }
+.tour-call-script b { font-weight: 700; color: var(--teal-deep); }
+.tour-call-script li.me b { color: var(--ink-soft); }
+@media print { .tour-call-play { display: none; } .tour-call-script { margin-top: 0; } }
+
 /* ---------- security and privacy ---------- */
 /* Six plain statements, each one privacy.html makes. */
 .tour-inner--secure { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0; max-width: 1120px; height: auto; min-height: 100%; padding-block: 16px; }
@@ -363,6 +387,9 @@ html:not(.js) .tour-bar { display: none; }
   .tour-clip-bar b { font-size: .72rem; }
   .tour-clip-big { width: 64px; height: 64px; }
 
+  .tour-call-play { padding: 9px 18px; font-size: .98rem; }
+  .tour-call-script { margin-top: 14px; }
+  .tour-call-script li { font-size: .98rem; }
   /* Fingers need more than the compact computer size. */
   .tour-topics .tour-toc button { min-height: 44px; }
   .tour-bar { padding-top: 8px; gap: 8px; }
@@ -432,7 +459,7 @@ html:not(.js) .tour-bar { display: none; }
   .tour-clip-scenes img:first-child { grid-column: 1 / -1; }
   .tour-clip-scenes img:nth-child(2):nth-last-child(2), .tour-clip-scenes img:nth-child(3):last-child { grid-column: span 3; }
   .tour-clip--phone .tour-clip-scenes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .tour-clip--phone .tour-clip-scenes img, .tour-clip--phone .tour-clip-scenes img:first-child { grid-column: auto; border: 1.6mm solid #1b2523; border-radius: 5mm; }
+  .tour-clip--phone .tour-clip-scenes img, .tour-clip--phone .tour-clip-scenes img:first-child { grid-column: auto; border: 1.4mm solid #1b2523; border-radius: 3mm; }
   .tour-hero { display: none; }
   /* The whole thread on paper, not the bottom of a scrolled one. */
   .film-sms { height: auto; }

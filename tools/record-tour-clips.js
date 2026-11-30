@@ -576,6 +576,35 @@ async () => {
       await waitFor(() => /נקבעה/.test(doc().body.innerText), 10000);
       await sleep(4600);
     },
+    // The same, on a phone: the clinic's site, its booking button tapped,
+    // and the booking run to the end in the window that opens.
+    async sitePhone() {
+      const frame = () => document.querySelector('[data-optima-booking-panel] iframe');
+      const doc = () => frame() && frame().contentDocument;
+      const seen = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+      const inFrame = (text, sel = 'button, a, [role="option"], label') => { const d = doc(); return d && [...d.querySelectorAll(sel)].find((b) => seen(b) && !b.disabled && ((b.getAttribute('aria-label') || '') + ' ' + b.textContent).replace(/\s+/g, ' ').includes(text)); };
+      await sleep(2600);
+      await glide(document.scrollingElement, 70, 1200);
+      await sleep(700);
+      await glide(document.scrollingElement, -70, 900);
+      await sleep(500);
+      const launcher = await waitFor(() => document.querySelector('[data-optima-booking-launcher]'));
+      await press(launcher, { after: 600 });
+      await waitFor(() => inFrame('ד"ר יואב שגיא'), 10000);
+      await sleep(1500);
+      await press(await waitFor(() => inFrame('ד"ר יואב שגיא')), { after: 1900 });
+      await press(await waitFor(() => inFrame('ניקוי אבנית')), { after: 2100 });
+      await press(await waitFor(() => inFrame('חודש הבא')), { after: 1500 });
+      const day = await waitFor(() => inFrame(window.__day || '9 בדצמבר', 'button'));
+      await press(day, { after: 1900 });
+      const times = await waitFor(() => { const d = doc(); const t = d && [...d.querySelectorAll('button')].filter((b) => seen(b) && /^\d{1,2}:\d{2}$/.test(b.textContent.trim()) && !b.disabled); return t && t.length ? t : null; });
+      await press(times[Math.min(1, times.length - 1)], { after: 2200 });
+      await press(await waitFor(() => inFrame('שליחת קוד')), { after: 2600 });
+      await press(await waitFor(() => inFrame('המשך')), { after: 2600 });
+      await press(await waitFor(() => inFrame('קביעת פגישה')), { after: 600 });
+      await waitFor(() => /נקבעה/.test(doc().body.innerText), 10000);
+      await sleep(4600);
+    },
     // The booking widget on a phone, start to finish (the demo clinic
     // prefills the patient and the code).
     async widget() {

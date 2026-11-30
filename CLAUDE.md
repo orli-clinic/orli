@@ -106,12 +106,15 @@ Seven pages, all sharing the same header/footer shell and `styles.css`:
     plays its clip; motion off shows the poster and a play button. A clip is fetched whole
     and played from memory (`tour.js`): Cloudflare answers no range requests, and Safari
     plays no media without them. The booking slide shows
-    the site recording on a computer and the phone one on a phone. On paper each clip is
+    the site recording on a computer and, on a phone, the same site at phone size
+    (`site-phone`): its booking button tapped and the booking made. On paper each clip is
     3–4 of its scenes (`assets/tour/clips/scenes/`). `tools/record-tour-clips.js` says
     how they were made (demo stack, fakes only, the 30 fps re-encode); the booking clip's
     made-up clinic site is `tools/tour-demo-site`.
-  - The texts, phone, numbers and outage slides are films copied as-is from
-    `features.html`. When a film changes there, copy it here too.
+  - The numbers and outage slides are films copied as-is from `features.html`. When
+    a film changes there, copy it here too. The phone slide is a play button for
+    `assets/audio/sample-call.mp3` over the call's words, the same words as the call
+    film there: a new recording changes both.
   - The calendar slide has the admin's phone view beside its recording
     (`assets/tour/clips/phone-calendar.jpg`, a 390x740 screenshot of the demo clinic).
   - The security slide states only what `privacy.html`'s security section states. Change
@@ -243,7 +246,7 @@ drives `widget.js` through a controller handle):
 - Scripts wrap themselves in an IIFE (`(function () { 'use strict'; ... })()`) rather
   than using ES modules.
 - Every cache-busting query string (`styles.css?v=…`, `script.js?v=…`, the wordmark)
-  carries the **same** token on every page (`?v=20261130q` today). Bump them all
+  carries the **same** token on every page (`?v=20261130s` today). Bump them all
   together with one search-and-replace when any asset changes; a per-file counter
   drifted across pages and left stale copies in caches. The token is load-bearing:
   `_headers` caches every `.css` and `.js` for a year as `immutable`, so a CSS or
