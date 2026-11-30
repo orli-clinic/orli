@@ -43,3 +43,9 @@
   Cache-Control: public, max-age=604800
 /favicon.ico
   Cache-Control: public, max-age=604800
+# The product tour's PDF (tour.html), linked without the token and
+# reprinted whenever the tour changes: a day. Unlisted like the page, so
+# kept out of search the only way a PDF can say it.
+/assets/tour/*
+  Cache-Control: public, max-age=86400
+  X-Robots-Tag: noindex
