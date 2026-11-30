@@ -102,7 +102,9 @@ Seven pages, all sharing the same header/footer shell and `styles.css`:
   - It's written for older readers: large type, no slide advances by itself.
   - Most slides are real recordings of the product on a demo clinic
     (`assets/tour/clips/*.mp4`, a `.jpg` poster each). Only the slide on screen loads and
-    plays its clip; motion off shows the poster and a play button. The booking slide shows
+    plays its clip; motion off shows the poster and a play button. A clip is fetched whole
+    and played from memory (`tour.js`): Cloudflare answers no range requests, and Safari
+    plays no media without them. The booking slide shows
     the site recording on a computer and the phone one on a phone. On paper each clip is
     3–4 of its scenes (`assets/tour/clips/scenes/`). `tools/record-tour-clips.js` says
     how they were made (demo stack, fakes only, the 30 fps re-encode); the booking clip's
@@ -240,7 +242,7 @@ drives `widget.js` through a controller handle):
 - Scripts wrap themselves in an IIFE (`(function () { 'use strict'; ... })()`) rather
   than using ES modules.
 - Every cache-busting query string (`styles.css?v=…`, `script.js?v=…`, the wordmark)
-  carries the **same** token on every page (`?v=20261130k` today). Bump them all
+  carries the **same** token on every page (`?v=20261130l` today). Bump them all
   together with one search-and-replace when any asset changes; a per-file counter
   drifted across pages and left stale copies in caches. The token is load-bearing:
   `_headers` caches every `.css` and `.js` for a year as `immutable`, so a CSS or

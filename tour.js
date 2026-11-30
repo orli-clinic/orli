@@ -131,18 +131,52 @@
   // hidden one never loads. Motion off: the first picture and a play
   // button, nothing plays by itself. Without JS: the browser's controls.
   function shown(el) { return !!(el.offsetWidth || el.offsetHeight); }
-  function play(c) { var p = c.video.play(); if (p && p.catch) p.catch(function () {}); }
+  // Cloudflare's static assets answer a request for part of a file with the
+  // whole file, and Safari (every iPhone) will not play media from a server
+  // that does. So a recording is fetched whole and played from memory, which
+  // also lets the progress line jump about in it.
+  var held = {};
+  function whole(url) {
+    if (!held[url]) {
+      held[url] = fetch(url)
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then(function (b) { return URL.createObjectURL(b); })
+        .catch(function () { delete held[url]; return url; });
+    }
+    return held[url];
+  }
+  function play(c) {
+    c.want = true;
+    c.ready().then(function (here) {
+      if (!here || !c.want) return;
+      var p = c.video.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+  }
+  function stop(c) { c.want = false; if (!c.video.paused) c.video.pause(); }
   var clips = Array.prototype.map.call(document.querySelectorAll('[data-clip]'), function (box) {
     var video = box.querySelector('video');
     var files = [video.getAttribute('src')].concat((video.getAttribute('data-more') || '').split(/\s+/).filter(Boolean));
     var fillLine = box.querySelector('[data-clip-fill]');
     var track = box.querySelector('[data-clip-track]');
     var toggle = box.querySelector('[data-clip-toggle]');
-    var c = { box: box, video: video, k: 0, on: false, raf: 0 };
+    var c = { box: box, video: video, k: 0, loaded: -1, on: false, want: false, raf: 0 };
     video.controls = false;
     video.loop = files.length === 1;
-    function file(k) { c.k = k; video.src = files[k]; }
-    c.restart = function () { if (c.k !== 0) file(0); else if (video.currentTime) video.currentTime = 0; paint(); };
+    // The film for part c.k, in the player: true once it is there.
+    c.ready = function () {
+      var k = c.k;
+      return whole(files[k]).then(function (src) {
+        if (c.k !== k) return false;
+        if (c.loaded !== k) { video.src = src; c.loaded = k; }
+        return true;
+      });
+    };
+    c.restart = function () {
+      c.k = 0;
+      if (c.loaded === 0 && video.currentTime) video.currentTime = 0;
+      paint();
+    };
     function paint() {
       var d = video.duration;
       if (!fillLine) return;
@@ -158,8 +192,8 @@
     video.addEventListener('play', mark);
     video.addEventListener('pause', mark);
     video.addEventListener('seeked', paint);
-    video.addEventListener('ended', function () { if (files.length > 1) { file((c.k + 1) % files.length); play(c); } });
-    function flip() { if (video.paused) play(c); else video.pause(); }
+    video.addEventListener('ended', function () { if (files.length > 1) { c.k = (c.k + 1) % files.length; play(c); } });
+    function flip() { if (video.paused) play(c); else stop(c); }
     video.addEventListener('click', flip);
     Array.prototype.forEach.call(box.querySelectorAll('[data-clip-play]'), function (b) { b.addEventListener('click', flip); });
     // The line fills from the right, as the page reads.
@@ -172,10 +206,20 @@
     var full = box.querySelector('[data-clip-full]');
     if (full) full.addEventListener('click', function () {
       if (video.requestFullscreen) video.requestFullscreen().catch(function () {});
-      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+      else if (video.webkitEnterFullscreen && video.readyState) video.webkitEnterFullscreen();
     });
     return c;
   });
+  // The call film's recording (films.js plays it), fetched the same way
+  // before its button is pressed.
+  function sounds(slide) {
+    if (!slide) return;
+    Array.prototype.forEach.call(slide.querySelectorAll('audio.fp-audio'), function (a) {
+      var url = a.getAttribute('src');
+      if (!url || url.indexOf('blob:') === 0) return;
+      whole(url).then(function (src) { if (a.paused && a.getAttribute('src') === url) a.src = src; });
+    });
+  }
   function posters(slide) {
     if (!slide) return;
     Array.prototype.forEach.call(slide.querySelectorAll('video[data-poster]'), function (v) {
@@ -186,10 +230,11 @@
     var slide = slides[at];
     posters(slide);
     posters(slides[at + 1]);
+    sounds(slide);
     clips.forEach(function (c) {
       if (!(slide.contains(c.box) && shown(c.box))) {
         c.on = false;
-        if (!c.video.paused) c.video.pause();
+        stop(c);
         return;
       }
       if (c.on) return;
@@ -199,7 +244,7 @@
     });
   }
   window.addEventListener('orli:motion-still', function () {
-    clips.forEach(function (c) { if (!c.video.paused) c.video.pause(); });
+    clips.forEach(stop);
   });
   window.addEventListener('orli:motion-go', function () {
     if (!reduce.matches) clips.forEach(function (c) { if (c.on) play(c); });
