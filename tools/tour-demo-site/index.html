@@ -34,6 +34,29 @@
   .photo::before { content: ""; position: absolute; left: -28px; bottom: -28px; width: 200px; height: 200px; background: var(--sand-soft); }
   .photo::after { content: ""; position: absolute; right: -22px; top: -22px; width: 120px; height: 150px; background: var(--navy); opacity: .9; }
   .photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; box-shadow: 0 20px 40px rgba(29,39,51,.14); }
+  /* A phone: one column, the photo under the words. */
+  @media (max-width: 700px) {
+    body { overflow-x: hidden; overflow-y: auto; }
+    header { padding: 16px 18px 0; }
+    .top { gap: 12px; }
+    .mark { width: 46px; height: 46px; font-size: 22px; }
+    .name b { font-size: 19px; }
+    .name span { font-size: 13px; }
+    .contact { font-size: 12px; }
+    .contact b { font-size: 14px; }
+    nav { margin-top: 14px; overflow-x: auto; scrollbar-width: none; }
+    nav a { flex: none; padding: 11px 14px; font-size: 14px; white-space: nowrap; }
+    main { height: auto; padding: 26px 18px 120px; }
+    .square-a { width: 54px; height: 62px; }
+    .copy { position: static; width: auto; }
+    .copy small { font-size: 15px; }
+    h1 { font-size: 40px; margin: 10px 0 12px; }
+    .copy p { font-size: 16px; line-height: 1.6; margin-bottom: 18px; }
+    .tags span { font-size: 13px; padding: 6px 12px; }
+    .photo { position: relative; left: auto; top: auto; width: auto; height: 210px; margin: 34px 14px 0 22px; }
+    .photo::before { left: -14px; bottom: -14px; width: 110px; height: 110px; }
+    .photo::after { right: -12px; top: -12px; width: 70px; height: 90px; }
+  }
 </style>
 </head>
 <body>

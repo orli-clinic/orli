@@ -277,6 +277,8 @@
     // A film that cannot shrink into the room claims its height, so the
     // slide scrolls; centred in too small a box it spilled up over the text.
     function claim(px) { if (px > room + 1) box.style.minHeight = Math.ceil(px) + 'px'; }
+    // Plain content (the sample call's words) keeps its size: the slide scrolls.
+    if (film.hasAttribute('data-natural')) { claim(film.offsetHeight); return; }
     // The patient's phone takes the room as it is: taller or shorter, its
     // texts keep their size.
     if (film.hasAttribute('data-fill')) {
@@ -297,7 +299,7 @@
     if (fitQueued) return;
     fitQueued = true;
     // A turn of the phone can swap a slide's computer and phone clips.
-    requestAnimationFrame(function () { fitQueued = false; fit(); runClips(); });
+    requestAnimationFrame(function () { fitQueued = false; fit(); runClips(); moreBelow(); });
   }
   window.addEventListener('resize', queueFit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
@@ -305,6 +307,28 @@
   if ('MutationObserver' in window) {
     new MutationObserver(queueFit).observe(root, { attributes: true, attributeFilter: ['class'] });
   }
+
+  // ---------- the sample call: a play button over its words ----------
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tour-call]'), function (box) {
+    var audio = box.querySelector('audio');
+    var button = box.querySelector('.tour-call-play');
+    button.addEventListener('click', function () {
+      if (!audio.paused) { audio.pause(); return; }
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+    audio.addEventListener('play', function () { box.classList.add('is-playing'); button.setAttribute('aria-label', 'עצירת השיחה'); });
+    audio.addEventListener('pause', function () { box.classList.remove('is-playing'); button.setAttribute('aria-label', 'השמעת שיחה לדוגמה'); });
+    audio.addEventListener('ended', function () { audio.currentTime = 0; });
+  });
+
+  // ---------- more below: the fade over the bottom (tour.css) ----------
+  function moreBelow() {
+    var s = slides[at];
+    deck.classList.toggle('has-more', s.scrollHeight - s.clientHeight - s.scrollTop > 8);
+  }
+  deck.addEventListener('scroll', moreBelow, true);
+  deck.addEventListener('loadedmetadata', queueFit, true);
 
   // ---------- moving between slides ----------
   function show(i, opts) {
@@ -341,9 +365,12 @@
     var url = location.pathname + location.search + (i === 0 ? '' : '#' + slide.id);
     if (history.replaceState) history.replaceState(null, '', url);
 
+    // A sound from the slide left behind stops with it.
+    Array.prototype.forEach.call(deck.querySelectorAll('audio'), function (a) { if (!slide.contains(a) && !a.paused) a.pause(); });
     fit();
     queueFit();
     runClips();
+    moreBelow();
     if (!opts.first && lostFocus) {
       var h = slide.querySelector('.tour-h');
       if (h) h.focus({ preventScroll: true });
