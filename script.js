@@ -160,6 +160,45 @@
     once.observe(el);
   });
 
+  // Doctor tiers (pricing.html [data-doc-tiers]): the buttons pick how many
+  // doctors the clinic has, and every [data-tiers] figure in the section
+  // shows that tier's number (1 / 2-3 / 4-6). On the last tier, 4-6, the
+  // small [data-beyond] lines ("ועוד … לכל רופא מעל 6") show as well.
+  // Each figure rolls from its old number to the new one, unless motion is
+  // off (the system setting or the accessibility menu's a11y-still).
+  // Without this script the buttons stay hidden and the page shows the
+  // one-doctor prices.
+  const shekels = (n) => n.toLocaleString('en-US');
+  const roll = (el, to) => {
+    const from = Number(el.textContent.replace(/,/g, '')) || 0;
+    cancelAnimationFrame(el.rolling);
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      || document.documentElement.classList.contains('a11y-still');
+    if (still || from === to) { el.textContent = shekels(to); return; }
+    const began = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - began) / 550);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = shekels(t < 1 ? Math.round((from + (to - from) * eased) / 10) * 10 : to);
+      if (t < 1) el.rolling = requestAnimationFrame(step);
+    };
+    el.rolling = requestAnimationFrame(step);
+  };
+  document.querySelectorAll('[data-doc-tiers]').forEach((box) => {
+    const section = box.closest('section') || document;
+    const buttons = box.querySelectorAll('button[data-tier]');
+    const pick = (tier) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.tier) === tier)));
+      section.querySelectorAll('[data-tiers]').forEach((el) => {
+        const figures = el.dataset.tiers.split(',').map(Number);
+        roll(el, figures[Math.min(tier, figures.length - 1)]);
+      });
+      section.querySelectorAll('[data-beyond]').forEach((el) => { el.hidden = tier !== buttons.length - 1; });
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => pick(Number(b.dataset.tier))));
+    box.hidden = false;
+  });
+
   // Contact form. Lives in a <dialog> on index.html (#contactDialog), opened
   // by any [data-contact-open]. Since the band's and the footer's "צרו קשר"
   // became WhatsApp links no control carries that attribute, so the dialog

@@ -148,13 +148,14 @@ something is signed.
 - **Absent — do not fabricate:** customer count beyond one, testimonials,
   logos, or usage/performance metrics. Reconfirmed 2026-09-07: still
   one customer, still not nameable.
-- **Pricing is set by Ron, not invented:** three monthly plans on
-  `pricing.html`, by what sits on the clinic's site — Booking ₪299 (the
-  booking button), AI agent ₪399 (the chat: answers and callbacks, never
-  books), Full ₪599 (both, and the agent books). Reminders, sequences and
-  the matching analytics are in every package. Change the numbers only on
-  his word. orli-calendar knows `booking`, `chat` and `full`
-  plans; every clinic is on `full` for the launch, so nothing is gated yet.
+- **Pricing is set by Ron, not invented:** four products on `pricing.html`
+  (2026-11-30): booking, messaging and forms (reminders, forms, return
+  invitations, with SMS included), AI on the website, AI on the phone (with
+  minutes included), and all four together, each priced by how many doctors
+  the clinic has (1 / 2–3 / 4–6, then each doctor beyond 6). `CLAUDE.md`
+  has the figures. Change the numbers only on his word. orli-calendar does
+  not bill this way yet; every clinic is on `full` for the launch, so
+  nothing is gated.
 
 ## Product Principles
 
