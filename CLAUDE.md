@@ -13,7 +13,7 @@ Seven pages, all sharing the same header/footer shell and `styles.css`:
 
 - **`index.html`** — the story: hero through CTA, written for the clinic owner/office
   manager deciding whether to adopt Orli. Kept short on purpose: the `#features`
-  section is nine cards, three by three on a computer, each a link (the whole card, no "more" link) to the page
+  section is ten cards, three by three and one below on a computer, each a link (the whole card, no "more" link) to the page
   that explains the capability, and the depth lives there.
   Taken from petaron.ai (2026-10-18, an experiment, each piece its own commit):
   the cards open with a small CSS loop instead of an icon (`.fv-*`), a teal
@@ -25,7 +25,7 @@ Seven pages, all sharing the same header/footer shell and `styles.css`:
   analytics, reliability, a pointer to the admin), each a short copy block beside a
   self-playing film in the style of the home page's journey film: the booking chapter
   reuses that film's markup (`[data-bridge]`, driven by `script.js`), the others are
-  `films.js` + `films.css` (`[data-film="call|chat|remind|stats|outage"]`). Labels in the
+  `films.js` + `films.css` (`[data-film="call|chat|remind|forms|stats|outage"]`). Labels in the
   analytics and outage films are the admin's own (`orli-calendar/admin/src/i18n.ts`);
   the numbers are samples. A sticky row of chapter links sits under the title.
 - **`pricing.html`** — four products priced by how many doctors the clinic has
@@ -180,8 +180,17 @@ drives `widget.js` through a controller handle):
   message, in a `<dialog>` opened from the CTA band and the footer link (validated
   client-side, then posted to `worker.js`'s `/api/demo`), the Cal.com popup button
   (gated on `CAL_LINK`), scroll-reveal via `IntersectionObserver`, the FAQ
-  accordion, and on phones the hero's widget picture scaled to fit whole under
-  the copy (down to 60%; on a phone shorter than that the picture steps aside).
+  accordion.
+- **`hero-journey.js` / `hero-journey.css`** — the home page's top picture
+  (2026-12-01): a computer running the admin and a patient's phone in front,
+  showing the same moment through six steps (website booking, call, chat,
+  reminder, form, the doctor). Script classes on `.jr` move both screens, so
+  add a moment to `PLAN` and style it for both. The computer is drawn after
+  orli-calendar's calendar (`BookingsWeekGrid`: week view, doctor tones, the
+  online dot, ✓ for a filled form, ✔ for a confirmed visit); the SMS and the
+  confirm page follow `sms_templates.py` and `visit_page.py`. Names, times and
+  answers are made up. With motion off it stands on the fifth step; it is
+  `aria-hidden` decoration.
 - **`worker.js`** — the one piece of backend: a Cloudflare Worker behind the static
   assets (`wrangler.jsonc`) with two routes, the contact form and Cal.com's booking
   webhook, both posting into Slack's `#website-contact`. Secrets and setup are in
@@ -238,8 +247,8 @@ drives `widget.js` through a controller handle):
   `a11y.js` is loaded in `<head>` so they apply before the first paint.
   Deliberately ours rather than a hosted overlay (patient contact details on
   these pages, and an overlay cannot be audited). Motion off is broadcast as
-  `orli:motion-still` / `orli:motion-go`, which `hero-gradient.js` and the
-  bridge film in `script.js` listen for.
+  `orli:motion-still` / `orli:motion-go`, which `hero-gradient.js`, `hero-journey.js`
+  and the bridge film in `script.js` listen for.
 - **`styles.css`** — all styling: theme tokens (light/dark) and responsive layout.
 - **`widget.css`** — styling for the live widget only, scoped under `.orli-live`.
 
@@ -254,7 +263,7 @@ drives `widget.js` through a controller handle):
 - Scripts wrap themselves in an IIFE (`(function () { 'use strict'; ... })()`) rather
   than using ES modules.
 - Every cache-busting query string (`styles.css?v=…`, `script.js?v=…`, the wordmark)
-  carries the **same** token on every page (`?v=20261130t` today). Bump them all
+  carries the **same** token on every page (`?v=20261201a` today). Bump them all
   together with one search-and-replace when any asset changes; a per-file counter
   drifted across pages and left stale copies in caches. The token is load-bearing:
   `_headers` caches every `.css` and `.js` for a year as `immutable`, so a CSS or
@@ -271,10 +280,9 @@ drives `widget.js` through a controller handle):
   scrolling lands on them without the page pulling against the finger. Mandatory snapping had to land on a stop, so a small
   drag was answered with a screen of teleport, worst at the demo's last step,
   where the pinned widget vanished in a single frame. The demo's own steps are
-  scroll distance on a phone, not stops. Every home section is sized to fit one
-  phone screen (the
-  "One screen per section" block in `styles.css`): the hero's widget picture
-  scales to the room under the copy (script.js; below 60% it steps aside), the
+  scroll distance on a phone, not stops. Every home section under the hero is sized
+  to fit one phone screen (the
+  "One screen per section" block in `styles.css`): the
   capability cards sit in two compact columns (their lead steps aside),
   the FAQ rows drop their topic tags,
   the footer's links sit in two columns, and a short-phone tier (≤740px tall)

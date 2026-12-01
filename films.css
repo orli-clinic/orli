@@ -17,6 +17,8 @@
      call    is-ringing, is-on, is-talking, is-caller, is-booked, is-texted
      outage  is-b1 (down) is-b2 (booking queued) is-b3 (patient told)
              is-b4 (back up) is-b5 (written)
+     forms   is-b1 (form open) is-b2 / is-b3 (answers) is-b4 (signature)
+             is-b5 (filed)
    =========================================================== */
 .film {
   position: relative; width: min(640px, 100%); min-height: 420px; margin-inline: auto;
@@ -351,3 +353,31 @@ html:not(.js) .fr-rail-fill { width: 100%; }
   .fs-stage { min-height: 360px; }
   .fr-mail-body { font-size: .86rem; }
 }
+
+/* ---------- forms ---------- */
+.film-forms .film-frame { max-width: 420px; margin-inline: auto; }
+.film-forms .film-bar { background: var(--surface); }
+.ff-body { position: relative; flex: 1; min-height: 360px; padding: 16px; text-align: start; }
+.ff-sms { margin: 0; max-width: 88%; padding: 10px 13px; border-radius: 14px; background: var(--cream-2); font-size: .92rem; line-height: 1.5; }
+.ff-link { position: relative; display: inline-block; border-radius: 6px; color: var(--teal-deep); font-weight: 700; text-decoration: underline; }
+.film-forms.is-b1 .ff-sms { display: none; }
+.ff-form:not(.is-in) { position: absolute; inset-inline: 16px; top: 16px; }
+.ff-q { margin-bottom: 12px; font-size: .92rem; font-weight: 600; }
+.ff-q span { display: block; margin-bottom: 6px; }
+.ff-q em { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-style: normal; }
+.ff-q em b { padding: 7px; border: 1px solid var(--line); border-radius: 10px; text-align: center; transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+.film-forms.is-b2 .ff-q1 .pick, .film-forms.is-b3 .ff-q2 .pick { background: var(--teal-deep); border-color: var(--teal-deep); color: #fff; }
+.ff-sign { padding: 6px 10px; border: 1px dashed var(--line); border-radius: 12px; }
+.ff-sign small { color: var(--ink-soft); font-size: .76rem; }
+.ff-sign svg { display: block; width: 100%; height: 62px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.ff-sign path { stroke-dasharray: 420; stroke-dashoffset: 420; }
+.film-forms.is-b4 .ff-sign path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.7s ease; }
+.ff-send { position: relative; display: block; margin-top: 12px; padding: 10px; border-radius: 999px; background: var(--teal-deep); color: #fff; font-weight: 700; text-align: center; }
+.ff-filed { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; background: var(--surface); text-align: center; }
+.ff-filed:not(.is-in) { pointer-events: none; }
+.ff-filed b { font-size: 1.1rem; }
+.ff-file { margin-top: 10px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--cream); text-align: start; }
+.ff-file span { display: block; font-weight: 700; }
+.ff-file small { color: var(--ink-soft); }
+/* Without the script the finished picture stands. */
+html:not(.js) .film-forms .ff-filed { opacity: 1; transform: none; }

@@ -163,6 +163,39 @@
       };
     },
 
+    // A form by SMS: the link is tapped, two answers, a signature, sent,
+    // and the signed form is filed.
+    forms: function (root) {
+      var sms = root.querySelector('.ff-sms');
+      var form = root.querySelector('.ff-form');
+      var filed = root.querySelector('.ff-filed');
+      var link = root.querySelector('.ff-link');
+      var send = root.querySelector('.ff-send');
+      var ALL = ['is-b1', 'is-b2', 'is-b3', 'is-b4', 'is-b5'];
+      return {
+        beats: [
+          [500, function () { sms.classList.add('is-in'); }],
+          [2600, function () { link.classList.add('is-tapping'); }],
+          [3100, function () { root.classList.add('is-b1'); form.classList.add('is-in'); }],
+          [4100, function () { root.classList.add('is-b2'); }],
+          [5000, function () { root.classList.add('is-b3'); }],
+          [5900, function () { root.classList.add('is-b4'); }],
+          [8000, function () { send.classList.add('is-tapping'); }],
+          [8500, function () { root.classList.add('is-b5'); filed.classList.add('is-in'); }]
+        ],
+        hold: 3500,
+        reset: function () {
+          root.classList.remove.apply(root.classList, ALL);
+          [sms, form, filed].forEach(function (e) { e.classList.remove('is-in'); });
+          link.classList.remove('is-tapping'); send.classList.remove('is-tapping');
+        },
+        settle: function () {
+          root.classList.add.apply(root.classList, ALL);
+          sms.classList.add('is-in'); form.classList.add('is-in'); filed.classList.add('is-in');
+        }
+      };
+    },
+
     // Three screens of the dashboard: the month's tiles count up and the
     // days' bars rise with the average line; then where the bookings came
     // from (a donut) and what was booked; then when patients book, with

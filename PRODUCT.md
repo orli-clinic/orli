@@ -103,9 +103,9 @@ the clinic's existing workflow has to change.
 - The contact form asks for name, email and message only. It deliberately does
   **not** ask for the clinic's name (decided 2026-09-07). **Undecided:** whether
   the confirmation promises a response time; until decided it promises none.
-- The hero's widget picture (`.orli-live` in `index.html`, `aria-hidden`) is
-  **decoration only**. It is not held to the real widget's appearance and may
-  diverge freely; only the `#demo` replica carries the fidelity constraint.
+- The hero's picture (`.jr` in `index.html`, `aria-hidden`) is **decoration
+  only**: drawn screens with made-up names. Its calendar follows the admin's
+  look; only the `#demo` replica carries the fidelity constraint.
 - The roadmap section is gone (2026-10-13): the AI agent, the automations and the
   analytics page shipped in `orli-calendar` v1.7.0 (`orli-outreach/product/features.md`
   is the inventory), so the home page now shows eight capability cards instead, each a
