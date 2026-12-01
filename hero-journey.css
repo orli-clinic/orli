@@ -13,7 +13,7 @@
 .hero--center .hero-veil, html[dir="rtl"] .hero--center .hero-veil { background: linear-gradient(to bottom, color-mix(in srgb, var(--cream) 88%, transparent), color-mix(in srgb, var(--cream) 55%, transparent) 55%, var(--cream)); }
 .hero--center .wrap { position: relative; z-index: 2; }
 .hero--center .hero-copy { max-width: 760px; margin: 0 auto 36px; }
-.hero--center .lead { margin-inline: auto; }
+.hero--center .lead { margin-inline: auto; text-wrap: balance; }
 .hero--center .hero-actions { justify-content: center; }
 .jr { max-width: 952px; margin: 0 auto; text-align: start; }
 .jr u { text-decoration: none; }
@@ -277,16 +277,17 @@ html.a11y-still .jr * { animation: none !important; transition: none !important;
   .jr .dh, .jr .dg { grid-template-columns: 18px repeat(3, minmax(0, 1fr)); }
   .jr .dh b:nth-child(n+5), .jr .dg .col:nth-child(n+5) { display: none; }
   .jr .dh { height: 17px; }
-  .jr .dg { height: 348px; zoom: .52; }
+  .jr .dg { height: 348px; zoom: .52; grid-template-columns: 35px repeat(3, minmax(0, 1fr)); }
   .jr .ev { font-size: .9rem; padding: 3px 6px; }
   .jr .axis span { font-size: .8rem; }
   .jr .pp { grid-template-columns: minmax(0, 1fr); }
   .jr .plist, .jr .pdet .send, .jr .pdet h6, .jr .tl { display: none; }
   .jr .computer .doc { top: 6px; bottom: 6px; left: 8px; right: 8px; padding: 8px 12px; }
   .jr .computer .doc svg { display: none; }
-  .jr .jr-stage { height: 626px; }
-  .jr .mobile { top: 244px; }
-  .jr .glassp { height: 326px; }
+  .jr .jr-stage { height: 606px; }
+  .jr .mobile { top: 257px; left: 50%; margin-left: -112px; }
+  .jr .glassp { height: 312px; }
+  .jr .who-p { left: 0; width: 100%; }
   .jr .vp { padding-top: 40px; }
   .jr .vp h5 { margin-top: 12px; }
   .jr .vp .go { margin-top: 12px; }
