@@ -23,10 +23,11 @@
        sets Hebrew and Latin (spaces, digits) in it. -->
   <link rel="preload" href="assets/fonts/heebo-v28-hebrew.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/heebo-v28-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261130t" />
-  <link rel="stylesheet" href="a11y.css?v=20261130t" />
-  <link rel="stylesheet" href="widget.css?v=20261130t" />
-  <link rel="stylesheet" href="films.css?v=20261130t" />
+  <link rel="stylesheet" href="styles.css?v=20261201a" />
+  <link rel="stylesheet" href="a11y.css?v=20261201a" />
+  <link rel="stylesheet" href="widget.css?v=20261201a" />
+  <link rel="stylesheet" href="films.css?v=20261201a" />
+  <link rel="stylesheet" href="hero-journey.css?v=20261201a" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
@@ -43,14 +44,14 @@
   <meta property="og:url" content="https://orliclinic.com/" />
   <meta property="og:title" content="קביעת פגישות אונליין למרפאות אופטימה | אורלי" />
   <meta property="og:description" content="מטופלים קובעים פגישה באתר של המרפאה בכל שעה, והפגישה נכנסת ישר ליומן האופטימה. עם סוכן AI ותזכורות לביקור הבא. תקופת ניסיון של 14 יום." />
-  <meta property="og:image" content="https://orliclinic.com/assets/brand/orli-og.png" />
+  <meta property="og:image" content="https://orliclinic.com/assets/brand/orli-og.png?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="אורלי · קביעת פגישה באתר המרפאה, ישר ליומן האופטימה" />
+  <meta property="og:image:alt" content="אורלי עונה, קובעת ומזכירה. הכול ישר ליומן." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="קביעת פגישות אונליין למרפאות אופטימה | אורלי" />
   <meta name="twitter:description" content="מטופלים קובעים פגישה באתר של המרפאה בכל שעה, והפגישה נכנסת ישר ליומן האופטימה. עם סוכן AI ותזכורות לביקור הבא. תקופת ניסיון של 14 יום." />
-  <meta name="twitter:image" content="https://orliclinic.com/assets/brand/orli-og.png" />
+  <meta name="twitter:image" content="https://orliclinic.com/assets/brand/orli-og.png?v=2" />
   <!-- Structured data for search and answer engines. Every fact here is
        on this page or on the site; keep it in step with the copy (the
        FAQ text must match the visible FAQ word for word). -->
@@ -217,7 +218,7 @@
   </script>
   <!-- Accessibility menu. In the head so the visitor's saved settings are
        applied before the first paint, and before the scripts that animate. -->
-  <script src="a11y.js?v=20261130t"></script>
+  <script src="a11y.js?v=20261201a"></script>
 </head>
 <body>
   <span id="top" aria-hidden="true"></span>
@@ -227,7 +228,7 @@
     <div class="wrap">
       <div class="nav-pill">
         <a href="#top" class="brand" aria-label="אורלי, לדף הבית">
-          <img class="brand-logo brand-logo--he" src="assets/brand/orli-wordmark-he.png?v=20261130t" width="480" height="151" alt="אורלי" />
+          <img class="brand-logo brand-logo--he" src="assets/brand/orli-wordmark-he.png?v=20261201a" width="480" height="151" alt="אורלי" />
         </a>
         <nav class="nav-links" id="navMenu" aria-label="ניווט ראשי">
           <a href="/" aria-current="page">ראשי</a>
@@ -251,66 +252,131 @@
 
   <main>
     <!-- HERO -->
-    <section class="hero" data-lock-stop="start">
+    <!-- The headline, then one day at the clinic on two screens
+         (hero-journey.css, hero-journey.js). -->
+    <section class="hero hero--center">
       <canvas class="hero-canvas" id="heroGradient" aria-hidden="true"></canvas>
       <div class="hero-veil" aria-hidden="true"></div>
-      <div class="wrap hero-grid">
+      <div class="wrap">
         <div class="hero-copy">
-          <h1 class="display">קביעת פגישה באתר, <span class="ital">בלחיצת כפתור.</span></h1>
-          <p class="lead">בלי טלפונים, בלי המתנה למזכירה. המטופל בוחר שעה פנויה באתר שלכם, ואורלי קובעת את הפגישה ישר באופטימה.</p>
+          <h1 class="display">אורלי עונה, קובעת ומזכירה. <span class="ital">הכול ישר ליומן.</span></h1>
+          <p class="lead">פגישות מהאתר, מענה בטלפון ובצ׳אט, תזכורות וטפסים בחתימה, גם כשהמרפאה סגורה. נבנה למשתמשי אופטימה, ומחובר אליה.</p>
           <div class="hero-actions">
             <a data-start-cta href="https://booking.orliclinic.com/admin/signup" class="btn-dark lg">נסו בעצמכם</a>
             <a href="#demo" class="hero-link">צפו איך זה עובד</a>
           </div>
         </div>
-
-        <!-- Widget mockup in browser chrome -->
-        <!-- inert as well as aria-hidden: the frozen confirm step below has a
-             real <button>, and aria-hidden alone left it in the tab order —
-             a keyboard visitor landed on a control nothing announced. -->
-        <div class="hero-visual" aria-hidden="true" inert>
-          <div class="browser">
-            <div class="browser-bar"></div>
-            <div class="widget-body widget-body--hero orli-live" dir="rtl">
-              <!-- A frozen copy of the real widget's confirm step (markup and
-                   classes from orli-calendar's ConfirmStep.vue), styled by
-                   widget.css. Decorative: aria-hidden, nothing here is live. -->
-              <div class="obw-controls">
-                <button class="obw-lang-btn" type="button" disabled>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                  <span>עב</span>
-                </button>
-                <div class="obw-progress">
-                  <span class="obw-progress-seg is-on"></span>
-                  <span class="obw-progress-seg is-on"></span>
-                  <span class="obw-progress-seg is-on"></span>
-                  <span class="obw-progress-seg is-on"></span>
-                  <span class="obw-progress-seg is-on"></span>
-                  <span class="obw-progress-seg"></span>
+        <div class="jr" data-journey data-step="1">
+          <div class="jr-stage" aria-hidden="true">
+            <div class="computer"><div class="glass">
+              <header class="ah"><img src="assets/brand/orli-wordmark-he.png" alt="" /><span class="me">מה</span><span class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg><i></i></span></header>
+              <div class="ab">
+                <nav class="rail"><span class="ri r-cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>יומן</span><span class="ri r-pat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17c1-3 7-3 8 0"/></svg>מטופלים</span><span class="ri "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2-8h12l2 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg>שיחות</span><span class="ri "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>טפסים</span><span class="ri "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0 1 12-5l2 2M19 12a7 7 0 0 1-12 5l-2-2M19 4v5h-5M5 20v-5h5"/></svg>אוטומציות</span></nav>
+                <div class="main">
+                  <div class="view day">
+                    <div class="frame">
+                      <div class="vbar">
+                        <span class="dot"></span><span class="tab">יום</span><span class="tab on">שבוע</span><span class="tab">רשימה</span>
+                        <span class="today-btn">היום</span><span class="st">›</span><span class="st">‹</span><strong>6–12 בספט׳ 2026 ⌄</strong>
+                        <span class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg>שם או טלפון</span><span class="plus">+</span>
+                      </div>
+                      <div class="sheet">
+                        <div class="dh"><b></b><b>יום א׳ 6.9</b><b>יום ב׳ 7.9</b><b>יום ג׳ 8.9</b><b>יום ד׳ 9.9</b><b>יום ה׳ 10.9</b><b>יום ו׳ 11.9</b><b>שבת 12.9</b></div>
+                        <div class="dg"><div class="axis"><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div><div class="col today"><div class="ev d1 " style="top:0px;height:57px;right:0.0%;width:calc(100.0% - 2px)"><b>נועה כהן</b></div><div class="ev d2 " style="top:58px;height:42.5px;right:0.0%;width:calc(100.0% - 2px)"><b><i class="via"></i>איתי ברק</b></div><div class="ev d3 " style="top:116px;height:57px;right:0.0%;width:calc(100.0% - 2px)"><b>רון אזולאי</b></div><div class="ev d1 " style="top:203.0px;height:42.5px;right:0.0%;width:calc(100.0% - 2px)"><b><i class="via"></i>גל שרון</b></div><div class="ev d2 " style="top:275.5px;height:57px;right:0.0%;width:calc(100.0% - 2px)"><b>דוד מזרחי</b></div></div><div class="col"><div class="ev d3 " style="top:0px;height:42.5px;right:0.0%;width:calc(50.0% - 2px)"><b>תמר גל</b></div><div class="ev d1 " style="top:0px;height:71.5px;right:50.0%;width:calc(50.0% - 2px)"><b><i class="via"></i>ליה שחר</b></div><div class="ev d1 " style="top:246.5px;height:57px;right:0.0%;width:calc(100.0% - 2px)"><b>עדי רום</b></div><div class="ev d2 " style="top:304.5px;height:42.5px;right:0.0%;width:calc(100.0% - 2px)"><b>יונתן לב</b></div><div class="offer o-site" style="top:130.5px;height:28.0px;right:0.0%;width:calc(100.0% - 2px)"></div><div class="offer o-call" style="top:87.0px;height:28.0px;right:0.0%;width:calc(100.0% - 2px)"></div><div class="offer o-chat" style="top:174px;height:57px;right:0.0%;width:calc(100.0% - 2px)"></div><div class="ev d2 new n-site" style="top:130.5px;height:42.5px;right:0.0%;width:calc(100.0% - 2px)"><b><i class="via"></i>אורי לוי</b></div><div class="ev d1 new n-call" style="top:72.5px;height:42.5px;right:0.0%;width:calc(100.0% - 2px)"><b><i class="via"></i><span class="tick">✔ </span>ישראל ישראלי<span class="signed-tick"> ✓</span></b></div><div class="ev d3 new n-chat" style="top:179.79999999999998px;height:59.900000000000006px;right:0.0%;width:calc(100.0% - 2px)"><b><i class="via"></i>מאיה פרץ</b></div></div><div class="col"><div class="ev d1 " style="top:29.0px;height:57px;right:0.0%;width:calc(100.0% - 2px)"><b><i class="via"></i>הדר טל</b></div><div class="ev d2 " style="top:116px;height:57px;right:0.0%;width:calc(100.0% - 2px)"><b>שירה אביב</b></div><div class="ev d3 " style="top:188.5px;height:42.5px;right:0.0%;width:calc(100.0% - 2px)"><b>יעל שדה</b></div><div class="ev d2 " style="top:290px;height:57px;right:0.0%;width:calc(100.0% - 2px)"><b><i class="via"></i>עומר דגן</b></div></div><div class="col"><div class="ev d2 " style="top:0px;height:57px;right:0.0%;width:calc(100.0% - 2px)"><b>אורית בן־דוד</b></div><div class="ev d3 " style="top:72.5px;height:57px;right:0.0%;width:calc(100.0% - 2px)"><b><i class="via"></i>סיגל ביטון</b></div><div class="ev d1 " style="top:203.0px;height:57px;right:0.0%;width:calc(100.0% - 2px)"><b>תום אלון</b></div><div class="ev d3 " style="top:290px;height:42.5px;right:0.0%;width:calc(100.0% - 2px)"><b>רותם לוי</b></div></div><div class="col"><div class="ev d1 " style="top:58px;height:57px;right:0.0%;width:calc(100.0% - 2px)"><b>גלית פרץ</b></div><div class="ev d2 " style="top:145.0px;height:42.5px;right:0.0%;width:calc(100.0% - 2px)"><b><i class="via"></i>אסף נחום</b></div><div class="ev d3 " style="top:232px;height:57px;right:0.0%;width:calc(100.0% - 2px)"><b>מיכל חדד</b></div></div><div class="col"><div class="ev d3 " style="top:0px;height:57px;right:0.0%;width:calc(100.0% - 2px)"><b><i class="via"></i>קרן אוחיון</b></div><div class="ev d1 " style="top:87.0px;height:42.5px;right:0.0%;width:calc(100.0% - 2px)"><b>אלון מזרחי</b></div></div><div class="col off"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="view card">
+                    <div class="frame">
+                      <div class="vbar"><span class="tab on">מטופלים</span><span class="tab">טפסים חתומים</span></div>
+                      <div class="pp">
+                        <div class="plist"><span class="find on">ישראל ישראלי</span><small>מטופל אחד</small><div class="prow"><b>ישראל ישראלי</b><span dir="ltr">050-123-4567</span></div></div>
+                        <div class="pdet">
+                          <div class="box who-box"><h5>ישראל ישראלי</h5><span dir="ltr">050-123-4567</span></div>
+                          <div class="box stats"><div><small>פגישה הבאה</small><b>יום ב׳ 07/09 · 10:30</b></div><div><small>ביקור אחרון</small><b>12/03</b></div><div><small>ביקורים</small><b>3</b></div><div><small>טפסים</small><b>1 מולא</b></div></div>
+                          <div class="box send"><div><b>שליחה למטופל/ת</b><small>הודעה אחת, עכשיו</small></div><span>טופס למילוי</span><span>תזכורת לפגישה</span></div>
+                          <h6>ציר זמן</h6>
+                          <div class="tl on"><b>יום שני, 07/09/2026 · 10:30</b><small>ד״ר שגיא · ייעוץ</small></div>
+                          <div class="tl"><b>הצהרת בריאות</b><small>מולאה ונחתמה · 06/09</small></div>
+                          <div class="tl"><b>12/03/2026</b><small>ניקוי אבנית</small></div>
+                        </div>
+                        <div class="doc" data-m="2">
+                          <h5>הצהרת בריאות</h5><small>ישראל ישראלי · נחתמה 06/09/2026 · 18:12</small>
+                          <dl><dt>נוטלים תרופות באופן קבוע?</dt><dd>לא</dd><dt>יש רגישות לתרופות?</dt><dd>כן · פניצילין</dd></dl>
+                          <svg viewBox="0 0 200 60"><path d="M14 40c14-24 22-26 24-12s-8 22 4 8 18-22 22-8-2 18 12 6 14-14 18-4 8 10 20 0 16-12 24-6 14 6 40-6" stroke="#16211f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div class="obw-step-header">
-                <p class="obw-title"><span class="obw-bi"><span>אישור הפגישה</span></span></p>
-                <span class="obw-back-btn">‹ <span class="obw-bi"><span>חזרה</span></span></span>
-              </div>
-              <dl class="obw-summary">
-                <dt>טיפול</dt>
-                <dd>ייעוץ</dd>
-                <dt>מטפל/ת</dt>
-                <dd>ד"ר שגיא</dd>
-                <dt>תאריך ושעה</dt>
-                <dd>יום ראשון, 6 בספטמבר · <span class="obw-tabular">10:30</span></dd>
-                <dt>שם מלא</dt>
-                <dd>ישראל ישראלי</dd>
-                <dt>מספר טלפון</dt>
-                <dd>050-123-4567</dd>
-                <dt>אימייל</dt>
-                <dd>demo@orliclinic.com</dd>
-              </dl>
-              <button class="obw-primary-btn obw-primary-btn--compact" type="button">שלח קוד לאימות</button>
-            </div>
+              </div></div><div class="base"></div></div>
+            <div class="mobile"><div class="notch"></div><div class="glassp">
+<div class="jr-screen s1">
+  <div class="site-bar"><b>מרפאת סמיילי</b><i></i></div>
+  <div class="site-window"><div class="site-page">
+    <div class="site-hero"><strong>חיוך שנשאר.</strong><span>מרפאת שיניים בלב העיר</span></div>
+    <p class="site-h">הטיפולים שלנו</p>
+    <div class="site-card"><i></i><div><b>ניקוי אבנית</b><span>30 דקות</span></div></div>
+    <div class="site-card"><i></i><div><b>הלבנת שיניים</b><span>שעה</span></div></div>
+    <div class="site-card"><i></i><div><b>ייעוץ ראשוני</b><span>30 דקות</span></div></div>
+    <p class="site-h">הצוות</p>
+    <div class="site-team"><i></i><i></i><i></i></div>
+  </div></div>
+  <span class="site-fab">לקביעת פגישה</span>
+  <div class="sheet">
+    <div class="pane pa"><b>בחירת טיפול</b><span class="opt pick">ניקוי אבנית</span><span class="opt">הלבנת שיניים</span><span class="opt">ייעוץ ראשוני</span></div>
+    <div class="pane pb"><b>שני, 7 בספטמבר</b><div class="slots"><span>09:30</span><span>10:00</span><span class="pick">11:00</span><span>12:30</span><span>14:00</span><span>15:30</span></div></div>
+    <div class="pane pc"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></em><b>הפגישה נקבעה</b><span>ניקוי אבנית · ד״ר לוי<br>שני, 7 בספטמבר · 11:00</span></div>
+  </div>
+</div>
+<div class="jr-screen s2">
+  <div class="jr-head"><strong>שיחה עם אורלי</strong><span>08:12</span></div>
+  <div class="jr-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="jr-thread">
+    <p class="jr-msg" data-m="1">שלום, מדברת אורלי ממרפאת סמיילי. איך אפשר לעזור?</p>
+    <p class="jr-msg me" data-m="2">אני רוצה לקבוע ייעוץ</p>
+    <p class="jr-msg" data-m="3">יש ביום שני ב-10:30 אצל ד״ר שגיא. מתאים?</p>
+    <p class="jr-msg me" data-m="4">כן, מצוין</p>
+  </div>
+  <p class="jr-done" data-m="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span>הפגישה נקבעה</span></p>
+</div>
+<div class="jr-screen s3">
+  <div class="jr-head"><strong>צ׳אט באתר</strong><span>מרפאת סמיילי</span></div>
+  <div class="jr-thread">
+    <p class="jr-msg me" data-m="1">כמה זמן לוקחת הלבנה?</p>
+    <p class="jr-msg" data-m="2">בערך שעה. יש מקום ביום שני ב-12:00 אצל ד״ר אביב. לקבוע?</p>
+    <p class="jr-msg me" data-m="3">כן. מאיה פרץ, 050-111-2233</p>
+    <p class="jr-msg" data-m="4">קבעתי לך הלבנה ביום שני ב-12:00.</p>
+  </div>
+  <p class="jr-done" data-m="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span>הפגישה נקבעה</span></p>
+</div>
+<div class="jr-screen s4">
+  <div class="jr-head"><strong>הודעות</strong><span>מרפאת סמיילי</span></div>
+  <div class="jr-thread">
+    <p class="jr-msg" data-m="1">שלום ישראל, תזכורת: יש לך פגישה במרפאת סמיילי ביום שני ב-10:30. לאישור הגעה או שינוי: <u class="rl">הקישור</u></p>
+  </div>
+  <div class="vp"><b>מרפאת סמיילי</b><h5>יש לך פגישה</h5><p>יום שני, 7 בספטמבר · 10:30</p><span class="go">אגיע</span><u>לשינוי או ביטול</u>
+    <div class="ok"><h5>ההגעה אושרה. תודה!</h5><p>נתראה ביום שני ב-10:30.</p></div></div>
+</div>
+<div class="jr-screen s5">
+  <div class="jr-head"><strong>הצהרת בריאות</strong><span>מרפאת סמיילי</span></div>
+  <div class="jr-q"><span>נוטלים תרופות באופן קבוע?</span><em><b>כן</b><b class="sel1">לא</b></em></div>
+  <div class="jr-q"><span>יש רגישות לתרופות?</span><em><b class="sel2">כן</b><b>לא</b></em></div>
+  <div class="jr-field"><span data-m="3">פניצילין</span></div>
+  <div class="jr-sign"><small>חתימה</small><svg viewBox="0 0 200 60"><path d="M14 40c14-24 22-26 24-12s-8 22 4 8 18-22 22-8-2 18 12 6 14-14 18-4 8 10 20 0 16-12 24-6 14 6 40-6" stroke="#16211f" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></div>
+  <p class="jr-done" data-m="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><span>הטופס נשלח</span></p>
+</div>
+<div class="jr-screen s6">
+  <div class="jr-head"><strong>ישראל ישראלי</strong><span>כרטיס מטופל</span></div>
+  <p class="jr-next" data-m="1"><b>הפגישה הבאה</b>שני · 10:30 · ייעוץ</p>
+  <section class="jr-box"><h4>טפסים</h4><ul><li><b>06/09</b>הצהרת בריאות · נחתמה</li></ul></section>
+  <section class="jr-box" data-m="2"><h4>הצהרת בריאות <span>נחתמה</span></h4><dl><dt>רגישות לתרופות</dt><dd>כן · פניצילין</dd><dt>תרופות קבועות</dt><dd>לא</dd></dl></section>
+</div></div></div>
+            <p class="who who-c"><span>היומן של המרפאה</span><span>המחשב של הרופא</span></p>
+            <p class="who who-p"><span>הטלפון של המטופל</span><span>הטלפון של הרופא</span></p>
           </div>
         </div>
+
       </div>
     </section>
 
@@ -483,7 +549,7 @@
               <svg class="phone-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
               <svg class="phone-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
             </button>
-            <audio class="phone-audio" controls preload="none" src="assets/audio/sample-call.mp3?v=20261130t"></audio>
+            <audio class="phone-audio" controls preload="none" src="assets/audio/sample-call.mp3?v=20261201a"></audio>
             <p class="phone-try-note">כך אורלי עונה ומתאמת פגישה.</p>
           </div>
         </div>
@@ -533,7 +599,7 @@
           </figcaption>
         </figure>
         <div class="testimonial-photo" aria-hidden="true">
-          <img src="assets/customers/ines-verner.webp?v=20261130t" width="720" height="718" loading="lazy" decoding="async" alt="" />
+          <img src="assets/customers/ines-verner.webp?v=20261201a" width="720" height="718" loading="lazy" decoding="async" alt="" />
         </div>
       </div>
     </section>
@@ -569,6 +635,11 @@
             <span class="fv fv-remind" aria-hidden="true"><i class="fv-track"><b></b></i><i class="fv-mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i></span>
             <h3>תזכורות לביקור הבא</h3>
             <p>מייל אוטומטי בזמן הנכון, עם קישור לקביעת פגישה בלחיצה.</p>
+          </a>
+          <a class="feat-card" href="/features#forms">
+            <span class="fv fv-form" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="4" width="28" height="40" rx="5"/><path d="M16 14h16M16 21h16"/><path class="fv-sign" d="M16 34c3-6 5-6 5-2s2 3 4 0 4-4 4-1 2 2 7-2"/></svg></span>
+            <h3>טפסים וחתימות</h3>
+            <p>שולחים טופס למטופל, והוא ממלא וחותם בטלפון.</p>
           </a>
           <a class="feat-card" href="/features#analytics">
             <span class="fv fv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -796,7 +867,7 @@
     <div class="wrap footer-inner">
       <div class="footer-brand">
         <a href="#top" class="brand" aria-label="אורלי, לדף הבית">
-          <img class="brand-logo brand-logo--he brand-logo--footer" loading="lazy" decoding="async" src="assets/brand/orli-wordmark-he.png?v=20261130t" width="480" height="151" alt="אורלי" />
+          <img class="brand-logo brand-logo--he brand-logo--footer" loading="lazy" decoding="async" src="assets/brand/orli-wordmark-he.png?v=20261201a" width="480" height="151" alt="אורלי" />
         </a>
         <p>קביעת פגישות אונליין קלה למרפאות שמריצות אופטימה. מהאתר שלכם, ישר ליומן.</p>
       </div>
@@ -844,12 +915,13 @@
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
 
-  <script src="script.js?v=20261130t"></script>
-  <script src="hero-gradient.js?v=20261130t"></script>
+  <script src="script.js?v=20261201a"></script>
+  <script src="hero-journey.js?v=20261201a"></script>
+  <script src="hero-gradient.js?v=20261201a"></script>
   <!-- widget.js before scrolly.js: scrolly.js drives the widget through the
        el.__orli handle widget.js installs. -->
-  <script src="widget.js?v=20261130t"></script>
-  <script src="scrolly.js?v=20261130t"></script>
-  <script src="films.js?v=20261130t"></script>
+  <script src="widget.js?v=20261201a"></script>
+  <script src="scrolly.js?v=20261201a"></script>
+  <script src="films.js?v=20261201a"></script>
 </body>
 </html>
