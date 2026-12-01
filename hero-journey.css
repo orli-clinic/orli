@@ -284,10 +284,17 @@ html.a11y-still .jr * { animation: none !important; transition: none !important;
   .jr .plist, .jr .pdet .send, .jr .pdet h6, .jr .tl { display: none; }
   .jr .computer .doc { top: 6px; bottom: 6px; left: 8px; right: 8px; padding: 8px 12px; }
   .jr .computer .doc svg { display: none; }
-  .jr .jr-stage { height: 606px; }
-  .jr .mobile { top: 257px; left: 50%; margin-left: -112px; }
-  .jr .glassp { height: 312px; }
+  .jr .jr-stage { height: 648px; }
+  /* A real phone's shape: about 1 to 2. */
+  /* Well over the screen's foot, with a shadow around it, so it stands in
+     front of the computer and the two edges never just meet. */
+  .jr .mobile { top: 212px; left: 50%; width: 196px; margin-left: -98px; padding: 5px; border-radius: 34px; box-shadow: 0 0 34px -4px rgba(10,30,28,.38), 0 34px 54px -24px rgba(10,30,28,.65); }
+  .jr .glassp { height: 390px; border-radius: 29px; }
+  .jr .notch { top: 11px; width: 58px; height: 15px; margin-left: -29px; }
   .jr .who-p { left: 0; width: 100%; }
+  .jr .jr-head { white-space: nowrap; }
+  .jr .jr-head strong { font-size: .84rem; }
+  .jr .jr-head span { font-size: .6rem; }
   .jr .vp { padding-top: 40px; }
   .jr .vp h5 { margin-top: 12px; }
   .jr .vp .go { margin-top: 12px; }
