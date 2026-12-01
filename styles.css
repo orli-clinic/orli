@@ -2041,6 +2041,27 @@ main > .section:not(.alt):not([hidden]) + .cta-band--tail { padding-top: 0; }
   .feat-card { padding: 5px 12px; }
   .fv-swatch i { padding: 4px 3px; font-size: .56rem; white-space: nowrap; }
 }
+/* On a phone each card is a short row with a 64px picture. The pictures are
+   sized to that box, and a title with no lead under it sits in the middle. */
+@media (max-width: 920px) {
+  .feat-card .fv-remind { gap: 5px; padding: 0 4px; }
+  .feat-card .fv-mail { width: 20px; height: 20px; flex: none; }
+  .feat-card .fv-mail svg { width: 11px; height: 11px; }
+  .feat-card .fv-link { padding: 0 4px; }
+  .feat-card .fv-node { width: 8px; height: 8px; }
+  .feat-card .fv-state { width: 12px; height: 12px; }
+  .feat-card .fv-bars { gap: 3px; padding-bottom: 7px; }
+  .feat-card .fv-bars i { width: 6px; height: 20px; }
+  .feat-card .fv-form svg { width: 28px; height: 28px; }
+}
+@media (max-width: 920px) and (max-height: 740px) {
+  .feat-card h3 { grid-row: span 2; align-self: center; }
+}
+/* The loops wait for a hover, which a touch screen never gives: stopped on
+   their first frame, the reminder's line and envelope were all but unseen. */
+@media (hover: none) {
+  .feat-card .fv-track b, .feat-card .fv-mail { animation: none; }
+}
 /* A short phone: tighter rows, so the tenth card does not push the screen. */
 @media (max-width: 920px) and (max-height: 740px) {
   .feat-grid { gap: 3px; }
